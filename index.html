@@ -1,0 +1,3023 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปกิจกรรม เดิน วิ่ง ปั่น ป้องกันอัมพาต ครั้งที่ 12 อำเภอวังน้ำเขียว</title>
+
+    <!-- PWA: ทำให้ "ติดตั้ง" เป็นแอปได้จากเบราว์เซอร์ -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#b91c1c">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="แสงนำใจ วังน้ำเขียว">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts with Thai Styles: Sarabun, Kanit, Mitr -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Kanit:ital,wght@0,300;0,450;0,600;0,700;1,400&family=Mitr:wght@300;450;600&family=Inter:wght@300;400;550;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js and Data Labels Plugin CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    
+    <!-- SheetJS CDN for Excel Upload / Parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- dom-to-image-more: used for table/report capture (instead of html2canvas) because html2canvas
+         manually lays out each glyph and corrupts Thai combining vowels/tone marks. dom-to-image-more
+         serializes the DOM into an SVG <foreignObject> so the browser's own native text engine draws
+         the Thai script correctly (proper glyph shaping), avoiding the garbled/overlapping text bug. -->
+    <script src="https://cdn.jsdelivr.net/npm/dom-to-image-more@3.4.4/dist/dom-to-image-more.min.js"></script>
+    
+    <style>
+        .custom-font-sarabun { font-family: 'Sarabun', sans-serif !important; }
+        .custom-font-kanit { font-family: 'Kanit', sans-serif !important; }
+        .custom-font-mitr { font-family: 'Mitr', sans-serif !important; }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(14, 165, 233, 0.3);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(14, 165, 233, 0.6);
+        }
+        
+        /* Smooth transitions for theme switching */
+        .theme-transition {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+        
+        /* Styling active template buttons */
+        .color-bubble-active {
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.6);
+            transform: scale(1.1);
+        }
+
+        /* Ambient decorative background blobs, subtle and non-distracting */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .ambient-bg span {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(90px);
+            opacity: 0.16;
+        }
+        .dark .ambient-bg span { opacity: 0.13; }
+        .ambient-bg .blob-a { width: 460px; height: 460px; top: -140px; left: -120px; background: #10b981; }
+        .ambient-bg .blob-b { width: 380px; height: 380px; top: 10%; right: -140px; background: #0ea5e9; }
+        .ambient-bg .blob-c { width: 420px; height: 420px; bottom: -160px; left: 30%; background: #f59e0b; }
+
+        /* Lift effect for interactive cards/panels */
+        .lift-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .lift-hover:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Slight press-down feedback on buttons */
+        button:active {
+            transform: scale(0.97);
+        }
+
+        /* Advanced Decoration Modal: tab & option active states */
+        .decor-tab-btn {
+            color: #64748b;
+            background: transparent;
+        }
+        .decor-tab-btn.active {
+            background: white;
+            color: #a21caf;
+        }
+        .dark .decor-tab-btn.active {
+            background: #0f172a;
+            color: #e879f9;
+        }
+        .pattern-btn, .fontscale-btn {
+            border-color: rgba(148, 163, 184, 0.4);
+            color: #64748b;
+            background: transparent;
+        }
+        .dark .pattern-btn, .dark .fontscale-btn {
+            color: #94a3b8;
+        }
+        .pattern-btn.active, .fontscale-btn.active {
+            border-color: #a21caf;
+            background: rgba(217, 70, 239, 0.12);
+            color: #a21caf;
+        }
+        .dark .pattern-btn.active, .dark .fontscale-btn.active {
+            color: #e879f9;
+        }
+
+        /* Official Report View: stacked medal/ribbon badges */
+        .report-medal {
+            width: 22px; height: 22px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+            border: 1.5px solid #fff;
+            position: relative;
+        }
+        .report-medal::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0; height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 6px solid #b91c1c;
+        }
+        .report-medal-1 { background: linear-gradient(135deg, #fbbf24, #b45309); }
+        .report-medal-1::after { border-top-color: #b45309; }
+        .report-medal-2 { background: linear-gradient(135deg, #cbd5e1, #64748b); }
+        .report-medal-2::after { border-top-color: #64748b; }
+        .report-medal-3 { background: linear-gradient(135deg, #fb923c, #9a3412); }
+        .report-medal-3::after { border-top-color: #9a3412; }
+
+        /* Neutralize outlines/box-shadows/selection highlight (e.g. from browser extensions or
+           lingering text-selection state) inside the exportable capture areas, so PNG downloads
+           never pick up stray rectangle artifacts around text. */
+        #reportCaptureArea *, #reportCaptureArea *::before, #reportCaptureArea *::after,
+        #tableCaptureArea *, #tableCaptureArea *::before, #tableCaptureArea *::after {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+        #reportCaptureArea *::selection, #tableCaptureArea *::selection {
+            background: transparent !important;
+        }
+
+        /* Extra safety net: also strip any leftover text-selection highlight, browser
+           "find in page" match styling, or extension-injected outlines/marks across the WHOLE
+           page (not just the capture areas) so a stray rectangle can never show up around a
+           word (e.g. "หน่วยงาน/องค์กร") when the report is downloaded or screenshotted. */
+        ::selection {
+            background: transparent !important;
+        }
+        ::-moz-selection {
+            background: transparent !important;
+        }
+        mark, ::target-text {
+            background: transparent !important;
+            outline: none !important;
+            box-shadow: none !important;
+            color: inherit !important;
+        }
+        #reportSubAreaLabelDisplay2, #reportHeaderCol2, #reportHeaderCol3 {
+            outline: none !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        /* While capturing the full (unscrolled) table for PNG export, sticky thead/tfoot must be
+           flattened to normal in-flow positioning — otherwise they can appear to "float" mid-table
+           in the exported image once the scroll container's height constraint is removed. */
+        #tableCaptureArea.exporting thead,
+        #tableCaptureArea.exporting tfoot {
+            position: static !important;
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+<body id="mainBody" class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen theme-transition custom-font-sarabun">
+
+    <!-- Ambient decorative background -->
+    <div class="ambient-bg" aria-hidden="true">
+        <span class="blob-a"></span>
+        <span class="blob-b"></span>
+        <span class="blob-c"></span>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+        
+        <!-- HEADER PANEL -->
+        <header class="mb-8 p-6 bg-gradient-to-r from-emerald-600 via-teal-700 to-cyan-800 text-white rounded-2xl shadow-lg relative overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.18),transparent)] pointer-events-none"></div>
+            <i class="fa-solid fa-person-running absolute -bottom-6 right-6 text-[9rem] text-white/5 pointer-events-none select-none" aria-hidden="true"></i>
+            <i class="fa-solid fa-leaf absolute top-4 right-40 text-4xl text-white/10 pointer-events-none select-none hidden md:block" aria-hidden="true"></i>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm mb-3">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> สตูดิโอออกแบบความคืบหน้ากิจกรรม - ปรับสี ฟอนต์ และจัดการข้อมูลสิริแบบสมบูรณ์
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        ผลการลงทะเบียนเดิน วิ่ง ปั่น ป้องกันอัมพาต ครั้งที่ 12
+                    </h1>
+                    <p class="text-emerald-100 text-sm sm:text-base mt-1 font-medium">
+                        เฉลิมพระเกียรติ อำเภอวังน้ำเขียว <span class="bg-emerald-900/30 px-2 py-0.5 rounded ml-1 border border-emerald-500/30"><i class="fa-regular fa-calendar-check mr-1"></i>ระบบปรับระดับสูง (Interactive v4.0)</span>
+                    </p>
+                </div>
+                
+                <!-- Quick Controls: Dark mode toggle & Reset default -->
+                <div class="flex items-center gap-3 font-sans">
+                    <div class="flex items-center bg-white/10 rounded-xl p-1 border border-white/10 shadow-inner">
+                        <button id="viewModeDashboardBtn" onclick="setViewMode('dashboard')" class="px-3 py-2 text-xs font-bold rounded-lg bg-white text-emerald-700 shadow-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-sliders"></i> แดชบอร์ดแบบโต้ตอบ
+                        </button>
+                        <button id="viewModeReportBtn" onclick="setViewMode('report')" class="px-3 py-2 text-xs font-bold rounded-lg text-white/80 hover:text-white transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-lines"></i> รายงานทางการ (ตามตัวอย่าง)
+                        </button>
+                    </div>
+                    <button id="themeToggle" class="p-3 bg-white/10 hover:bg-white/20 rounded-xl transition duration-200 border border-white/10 shadow-inner" title="สลับโหมด มืด/สว่าง">
+                        <i id="themeIcon" class="fa-solid fa-sun text-lg"></i>
+                    </button>
+                    <button onclick="resetToOriginalData()" class="px-3.5 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-200 border border-red-500/30 rounded-xl font-bold text-xs transition duration-200 flex items-center gap-1.5 shadow-sm" title="ล้างการแก้ไขและคืนค่าเริ่มต้น">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> รีเซ็ตค่าเริ่มต้น
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============================= -->
+        <!-- INTERACTIVE DASHBOARD VIEW    -->
+        <!-- ============================= -->
+        <div id="dashboardView">
+
+        <!-- STATS OVERVIEW CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <!-- Card 1: Total Registered -->
+            <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/80 hover:shadow-md transition duration-200 theme-transition lift-hover">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-bold text-slate-500 dark:text-slate-400">ผู้ลงทะเบียนจริงสะสม</span>
+                    <span class="p-2 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-xl text-xs font-black"><i class="fa-solid fa-users"></i> ล่าสุด</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="statActualTotal" class="text-3xl font-black text-slate-900 dark:text-white">315</span>
+                    <span id="statTargetTotalLabel" class="text-slate-400 text-sm font-semibold">/ 701 ราย</span>
+                </div>
+                <div class="mt-3">
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div id="progressBarTotal" class="bg-blue-500 h-full rounded-full transition-all duration-500" style="width: 44.94%"></div>
+                    </div>
+                    <div class="flex justify-between items-center mt-1.5 text-xs text-slate-500">
+                        <span>ความสำเร็จภาพรวม</span>
+                        <span id="statPercentageTotal" class="font-extrabold text-blue-600 dark:text-blue-400">44.94%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Highest Performing Agency -->
+            <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/80 hover:shadow-md transition duration-200 theme-transition lift-hover">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-bold text-slate-500 dark:text-slate-400">หน่วยงานร้อยละดีเด่น</span>
+                    <span class="p-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl text-xs font-black"><i class="fa-solid fa-trophy"></i> ยอดเยี่ยม</span>
+                </div>
+                <div id="statTopAgencyName" class="text-base font-extrabold text-slate-900 dark:text-white truncate" title="สำนักงานสาธารณสุขอำเภอวังน้ำเขียว">
+                    สสอ. วังน้ำเขียว
+                </div>
+                <div class="flex items-baseline gap-2 mt-1">
+                    <span id="statTopAgencyPercentage" class="text-2xl font-black text-emerald-600 dark:text-emerald-400">600.00%</span>
+                    <span id="statTopAgencyDetails" class="text-xs font-semibold text-slate-400">(เป้า 14 | ลงจริง 84)</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-2">ยอดการลงทะเบียนเกินเป้าหมายสูงสุดในสถิติ</p>
+            </div>
+
+            <!-- Card 3: Total Targets Required -->
+            <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/80 hover:shadow-md transition duration-200 theme-transition lift-hover">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-bold text-slate-500 dark:text-slate-400">เป้าหมายรวมสะสม</span>
+                    <span class="p-2 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-xl text-xs font-black"><i class="fa-solid fa-bullseye"></i> เป้าหมาย</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="statTargetTotal" class="text-3xl font-black text-slate-900 dark:text-white">701</span>
+                    <span class="text-slate-400 text-sm font-semibold">ราย</span>
+                </div>
+                <p id="statTotalRows" class="text-xs text-slate-400 mt-4"><i class="fa-solid fa-circle-info mr-1 text-amber-500"></i> ประมวลผลจากข้อมูล 29 หน่วยงาน</p>
+            </div>
+
+            <!-- Card 4: Active Agencies -->
+            <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/80 hover:shadow-md transition duration-200 theme-transition lift-hover">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-bold text-slate-500 dark:text-slate-400">หน่วยงานที่มีผลงาน</span>
+                    <span class="p-2 bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 rounded-xl text-xs font-black"><i class="fa-solid fa-chart-line"></i> แอคทีฟ</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="statActiveCount" class="text-3xl font-black text-slate-900 dark:text-white">9</span>
+                    <span id="statTotalCountLabel" class="text-slate-400 text-sm font-semibold">/ 29 หน่วยงาน</span>
+                </div>
+                <div class="mt-3">
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div id="progressBarActive" class="bg-purple-500 h-full rounded-full transition-all duration-500" style="width: 31.03%"></div>
+                    </div>
+                    <div class="flex justify-between items-center mt-1.5 text-xs text-slate-500">
+                        <span>สัดส่วนการมีส่วนร่วม</span>
+                        <span id="statActivePercentage" class="font-extrabold text-purple-600 dark:text-purple-400">31.03%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTROL & CHART PANEL -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+            
+            <!-- Filters & Decor Customization Dashboard -->
+            <div class="lg:col-span-3 bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/80 flex flex-col justify-between theme-transition">
+                <div>
+                    <!-- Decor Customization Title -->
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-palette text-pink-500"></i> ออกแบบและตกแต่งธีม
+                    </h3>
+                    
+                    <!-- Font Changer Selection -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wider">ฟอนต์รายงาน (Font Family)</label>
+                        <select id="fontSelect" onchange="handleFontChange(this.value)" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 transition">
+                            <option value="sarabun">สารบรรณ (เป็นทางการ/ราชการ)</option>
+                            <option value="kanit">คณิต (โมเดิร์น/ตัวหนาเด่นชัด)</option>
+                            <option value="mitr">มิตร (คลีน/โมเดิร์นไม่มีหัว)</option>
+                        </select>
+                    </div>
+
+                    <!-- Color Palettes (7 Templates total) -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wider">เทมเพลตชุดสี (Color Palette)</label>
+                        <div class="grid grid-cols-4 gap-2.5">
+                            <button onclick="setThemeTemplate('classic')" id="palette-classic" class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-emerald-500 border-2 border-white dark:border-slate-800 transition transform hover:scale-110" title="คลาสสิก (ดั้งเดิม)"></button>
+                            <button onclick="setThemeTemplate('corporate')" id="palette-corporate" class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 border-2 border-white dark:border-slate-800 transition transform hover:scale-110" title="คอร์ปอเรท (มืออาชีพ)"></button>
+                            <button onclick="setThemeTemplate('neon')" id="palette-neon" class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 border-2 border-white dark:border-slate-800 transition transform hover:scale-110" title="นีออน (สดใสจัดจ้าน)"></button>
+                            <button onclick="setThemeTemplate('sunset')" id="palette-sunset" class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-red-600 border-2 border-white dark:border-slate-800 transition transform hover:scale-110" title="ซันเซ็ต (โทนอุ่นมีพลัง)"></button>
+                            <button onclick="setThemeTemplate('pastel')" id="palette-pastel" class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-300 to-indigo-300 border-2 border-white dark:border-slate-800 transition transform hover:scale-110" title="พาสเทล (สว่างสบายตา)"></button>
+                            <!-- Forest Theme -->
+                            <button onclick="setThemeTemplate('forest')" id="palette-forest" class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-amber-700 border-2 border-white dark:border-slate-800 transition transform hover:scale-110" title="ป่าวังน้ำเขียว (ธรรมชาติ)"></button>
+                            <!-- Luxury Imperial Gold -->
+                            <button onclick="setThemeTemplate('luxury')" id="palette-luxury" class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-600 to-amber-900 border-2 border-white dark:border-slate-800 transition transform hover:scale-110" title="พรีเมียมโกลด์ (หรูหราสีทอง)"></button>
+                        </div>
+                    </div>
+
+                    <!-- Shape Options -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">รูปทรงแท่งกราฟ</label>
+                        <div class="flex bg-slate-100 dark:bg-slate-800 rounded-xl p-1 shadow-inner border border-slate-200/50 dark:border-slate-700/50">
+                            <button id="barRounded" onclick="setBarRadius('rounded')" class="flex-1 py-1 text-xs font-bold rounded-lg transition bg-white dark:bg-slate-700 shadow-xs text-slate-800 dark:text-white">โค้งมน</button>
+                            <button id="barSquare" onclick="setBarRadius('square')" class="flex-1 py-1 text-xs font-bold rounded-lg transition text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">สี่เหลี่ยม</button>
+                        </div>
+                    </div>
+
+                    <!-- Gridlines Show/Hide Option -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">เส้นโครงตาราง (Gridlines)</label>
+                        <div class="flex bg-slate-100 dark:bg-slate-800 rounded-xl p-1 shadow-inner border border-slate-200/50 dark:border-slate-700/50">
+                            <button id="gridShow" onclick="toggleGridlines(true)" class="flex-1 py-1 text-xs font-bold rounded-lg transition bg-white dark:bg-slate-700 shadow-xs text-slate-800 dark:text-white">แสดง</button>
+                            <button id="gridHide" onclick="toggleGridlines(false)" class="flex-1 py-1 text-xs font-bold rounded-lg transition text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">ซ่อน</button>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-dashed border-slate-200 dark:border-slate-800 my-4"></div>
+
+                    <!-- CUSTOM DECORATION IMAGE (LOGO / WATERMARK) SECTION -->
+                    <div class="mb-1">
+                        <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-image text-fuchsia-500"></i> ตกแต่งกราฟด้วยรูปภาพ
+                        </h3>
+
+                        <!-- Upload Dropzone for decorative logo/image -->
+                        <div id="decorDropzone" class="relative flex items-center gap-3 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-fuchsia-400 dark:hover:border-fuchsia-500 bg-slate-50/50 dark:bg-slate-800/50 rounded-xl p-3 cursor-pointer transition mb-3">
+                            <input type="file" id="decorImageInput" accept="image/png, image/jpeg, image/webp, image/svg+xml" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="handleDecorImageUpload(event)">
+                            <div id="decorPreviewWrap" class="hidden w-11 h-11 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden shrink-0">
+                                <img id="decorPreviewImg" src="" alt="ตัวอย่างรูปตกแต่ง" class="max-w-full max-h-full object-contain">
+                            </div>
+                            <div id="decorEmptyIcon" class="w-11 h-11 rounded-lg bg-fuchsia-50 dark:bg-fuchsia-950/40 text-fuchsia-500 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span id="decorDropLabel" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase truncate">อัปโหลดโลโก้ / ตราสัญลักษณ์</span>
+                                <span class="block text-[9px] text-slate-400 mt-0.5">รองรับ PNG, JPG, WEBP, SVG (พื้นหลังโปร่งใสจะสวยที่สุด)</span>
+                            </div>
+                        </div>
+
+                        <div id="decorControls" class="hidden space-y-3">
+                            <!-- Position Selector -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">ตำแหน่งรูปภาพ</label>
+                                <div class="grid grid-cols-5 gap-1.5">
+                                    <button type="button" onclick="setDecorPosition('topLeft')" data-decor-pos="topLeft" class="decor-pos-btn aspect-square rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 transition hover:text-fuchsia-500" title="มุมบนซ้าย"><i class="fa-solid fa-arrow-up-left text-[11px]"></i></button>
+                                    <button type="button" onclick="setDecorPosition('topRight')" data-decor-pos="topRight" class="decor-pos-btn aspect-square rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 transition hover:text-fuchsia-500" title="มุมบนขวา"><i class="fa-solid fa-arrow-up-right text-[11px]"></i></button>
+                                    <button type="button" onclick="setDecorPosition('center')" data-decor-pos="center" class="decor-pos-btn aspect-square rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 transition hover:text-fuchsia-500" title="กึ่งกลาง (ลายน้ำ)"><i class="fa-solid fa-droplet text-[11px]"></i></button>
+                                    <button type="button" onclick="setDecorPosition('bottomLeft')" data-decor-pos="bottomLeft" class="decor-pos-btn aspect-square rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 transition hover:text-fuchsia-500" title="มุมล่างซ้าย"><i class="fa-solid fa-arrow-down-left text-[11px]"></i></button>
+                                    <button type="button" onclick="setDecorPosition('bottomRight')" data-decor-pos="bottomRight" class="decor-pos-btn aspect-square rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 transition hover:text-fuchsia-500" title="มุมล่างขวา"><i class="fa-solid fa-arrow-down-right text-[11px]"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Size Slider -->
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">ขนาดรูปภาพ</label>
+                                    <span id="decorSizeLabel" class="text-[10px] font-black text-fuchsia-500">14%</span>
+                                </div>
+                                <input type="range" id="decorSizeSlider" min="6" max="35" value="14" oninput="handleDecorSizeChange(this.value)" class="w-full h-1.5 rounded-full appearance-none bg-slate-200 dark:bg-slate-700 accent-fuchsia-500 cursor-pointer">
+                            </div>
+
+                            <!-- Opacity Slider -->
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">ความโปร่งใส</label>
+                                    <span id="decorOpacityLabel" class="text-[10px] font-black text-fuchsia-500">90%</span>
+                                </div>
+                                <input type="range" id="decorOpacitySlider" min="10" max="100" value="90" oninput="handleDecorOpacityChange(this.value)" class="w-full h-1.5 rounded-full appearance-none bg-slate-200 dark:bg-slate-700 accent-fuchsia-500 cursor-pointer">
+                            </div>
+
+                            <button type="button" onclick="removeDecorImage()" class="w-full py-2 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:hover:bg-red-900/40 text-red-500 font-bold rounded-xl text-[11px] transition flex items-center justify-center gap-1.5 border border-red-200/60 dark:border-red-900/40">
+                                <i class="fa-solid fa-trash-can"></i> ลบรูปตกแต่งนี้
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 my-4"></div>
+
+                    <!-- Data Controls and Filters Title -->
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-teal-600"></i> ตัวเลือกการประมวลผล
+                    </h3>
+
+                    <!-- Search Input -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">ค้นหาหน่วยงาน</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                            </span>
+                            <input type="text" id="searchBar" placeholder="พิมพ์คำค้นหา..." 
+                                class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 dark:focus:ring-teal-400 transition">
+                        </div>
+                    </div>
+
+                    <!-- Chart Mode Switcher -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">รูปแบบกราฟหลัก</label>
+                        <div class="grid grid-cols-1 gap-1.5">
+                            <button id="btnCompare" onclick="setChartMode('compare')" class="text-left px-3 py-2 text-xs font-semibold rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-900 transition flex items-center gap-2">
+                                <i class="fa-solid fa-chart-bar"></i> เป้าหมาย ปะทะ ผลงาน
+                            </button>
+                            <button id="btnPercent" onclick="setChartMode('percent')" class="text-left px-3 py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-750 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition flex items-center gap-2">
+                                <i class="fa-solid fa-percent"></i> ดูเปอร์เซ็นต์ผลสำเร็จ (%)
+                            </button>
+                            <button id="btnRankMedal" onclick="setChartMode('rankMedal')" class="text-left px-3 py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-750 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition flex items-center gap-2">
+                                <i class="fa-solid fa-medal"></i> อันดับร้อยละสูงสุด (ติดเหรียญ Top 5)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sorting Order Selection -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">การจัดเรียงอันดับ</label>
+                        <select id="sortSelect" onchange="handleSortChange()" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 transition">
+                            <option value="original">เรียงตามลำดับเดิม (1 - 29)</option>
+                            <option value="actualDesc">ผลงานจริง: มาก -> น้อย</option>
+                            <option value="actualAsc">ผลงานจริง: น้อย -> มาก</option>
+                            <option value="percentDesc">ร้อยละผลสำเร็จ: มาก -> น้อย</option>
+                            <option value="targetDesc">เป้าหมาย: มาก -> น้อย</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter checkbox -->
+                    <div class="mb-4">
+                        <label class="flex items-center gap-2 cursor-pointer py-1">
+                            <input type="checkbox" id="hideZeroCheckbox" onchange="toggleHideZero()" class="rounded text-teal-600 focus:ring-teal-500 dark:bg-slate-800 border-slate-300 dark:border-slate-700 h-4 w-4">
+                            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">ซ่อนหน่วยงานที่ยอดลงจริงเป็น 0</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- EXCEL INTEGRATION SIDEBAR FOOTER -->
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-800/80">
+                    <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wider">อัปโหลดไฟล์สเปรดชีต Excel</label>
+                    
+                    <!-- Drag and Drop Box for Excel files -->
+                    <div class="relative flex flex-col items-center justify-center border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-400 bg-slate-50/50 dark:bg-slate-800/50 rounded-xl p-3 text-center cursor-pointer transition mb-2">
+                        <input type="file" id="excelUploadInput" accept=".xlsx, .xls, .csv" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="handleExcelUpload(event)">
+                        <i class="fa-solid fa-cloud-arrow-up text-teal-500 text-xl mb-1"></i>
+                        <span class="text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase">ลากไฟล์ Excel วางที่นี่</span>
+                        <span class="text-[8px] text-slate-400 mt-0.5">รองรับ .xlsx, .xls, .csv</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button onclick="copyToClipboardTSV()" class="py-2 bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-700 dark:hover:bg-emerald-600 text-white font-bold rounded-xl text-[10px] transition duration-150 flex items-center justify-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-copy"></i> คัดลอกตาราง
+                        </button>
+                        <button onclick="downloadCSVData()" class="py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-xl text-[10px] transition duration-150 flex items-center justify-center gap-1 border border-slate-200 dark:border-slate-700">
+                            <i class="fa-solid fa-file-csv"></i> โหลด .CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Interactive Chart Display -->
+            <div class="lg:col-span-9 bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/80 theme-transition">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                    <div>
+                        <h2 id="chartTitleText" class="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-emerald-500"></i> แผนภูมิแท่งเปรียบเทียบ เป้าหมาย vs ผลงานผู้ลงทะเบียนจริง
+                        </h2>
+                        <p id="chartSubtitleText" class="text-xs text-slate-400 mt-0.5">สัญลักษณ์ 🏆 และแท่งสีพิเศษ หมายถึงทำผลงานบรรลุเป้าหมายตั้งแต่ 100% ขึ้นไป</p>
+                    </div>
+                    
+                    <!-- Chart Tools: Axis Toggle & Export Image -->
+                    <div class="flex flex-wrap items-center gap-2 bg-slate-100 dark:bg-slate-850 p-1.5 rounded-xl border border-slate-200/30">
+                        <div class="flex items-center gap-1 bg-white dark:bg-slate-800 rounded-lg p-0.5 shadow-sm">
+                            <button id="axisH" onclick="toggleAxis('y')" class="px-2.5 py-1 text-xs font-bold rounded bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-white shadow-sm transition">
+                                แนวนอน
+                            </button>
+                            <button id="axisV" onclick="toggleAxis('x')" class="px-2.5 py-1 text-xs font-bold rounded text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition">
+                                แนวตั้ง
+                            </button>
+                        </div>
+
+                        <button onclick="openDecorModal()" class="px-3 py-1 text-xs font-bold rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white shadow-sm transition flex items-center gap-1.5" title="เปิดแผงตกแต่งกราฟขั้นสูง">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> ตกแต่งขั้นสูง
+                        </button>
+                        
+                        <button onclick="downloadChartAsPNG()" class="px-3 py-1 text-xs font-bold rounded-lg bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition flex items-center gap-1.5" title="เซฟรูปภาพแผนภูมิแนวนอนความคมชัดสูงพร้อมตัวเลข">
+                            <i class="fa-solid fa-image"></i> เซฟไฟล์ภาพแนวนอน (.png)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Canvas Area -->
+                <div class="relative w-full overflow-x-auto rounded-xl border border-slate-100 dark:border-slate-800/80 p-2" style="min-height: 480px;">
+                    <canvas id="mainChart" class="w-full h-full"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- DETAILED TABULAR DATA (EDITABLE) -->
+        <section id="tableSection" class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/80 overflow-hidden mb-12 theme-transition">
+            <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-table-list text-teal-500"></i> ตารางสถิติจำลองการทำงานแบบ Excel (แก้ไขข้อมูลได้ทันที)
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">คลิกที่ช่องชื่อหน่วยงาน หรือพิมพ์แก้ไขเป้าหมายและผลงานได้เลย ระบบจะคำนวณกราฟแบบเรียลไทม์ทันที</p>
+                </div>
+                
+                <!-- Action Tools: Table capture to PNG & Add row -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="downloadTableAsPNG()" class="px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-sm" title="บันทึกตารางสรุปด้านล่างทั้งหมดนี้ไปเป็นไฟล์รูปภาพ PNG คุณภาพคมชัด">
+                        <i class="fa-solid fa-file-image"></i> เซฟภาพตารางสรุป (.png)
+                    </button>
+                    <button onclick="addNewTableRow()" class="px-3.5 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-plus"></i> เพิ่มแถวใหม่
+                    </button>
+                    <div class="text-xs font-bold px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-xl shadow-xs">
+                        จำนวนทั้งหมด: <span id="tableCounter" class="text-teal-600 dark:text-teal-400 font-extrabold text-sm ml-1">29</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scrollable Table wrapper (Capturable area) -->
+            <div id="tableCaptureArea" class="overflow-x-auto w-full max-h-[600px] overflow-y-auto bg-white dark:bg-slate-900 p-1">
+                <table class="w-full text-left border-collapse table-fixed min-w-[900px]">
+                    <thead class="bg-slate-100 dark:bg-slate-850 sticky top-0 z-10 border-b border-slate-200 dark:border-slate-800 shadow-xs">
+                        <tr>
+                            <th class="py-3 px-3 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center w-[8%]">ลำดับ</th>
+                            <th class="py-3 px-3 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-[44%]">หน่วยงาน / องค์กร (คลิกเพื่อแก้ไขชื่อ)</th>
+                            <th class="py-3 px-3 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right w-[14%] bg-amber-500/5 dark:bg-amber-400/5">เป้าหมาย (ราย)</th>
+                            <th class="py-3 px-3 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right w-[14%] bg-blue-500/5 dark:bg-blue-400/5">ลงทะเบียนจริง (ราย)</th>
+                            <th class="py-3 px-3 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right w-[12%]">สำเร็จ (%)</th>
+                            <th class="py-3 px-3 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center w-[8%]">ลบออก</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                        <!-- Dynamic Editable Rows render via Javascript -->
+                    </tbody>
+                    <!-- Summary Footer -->
+                    <tfoot class="bg-slate-100 dark:bg-slate-900 font-extrabold text-slate-900 dark:text-white sticky bottom-0 border-t-2 border-slate-200 dark:border-slate-800 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+                        <tr>
+                            <td colspan="2" class="py-4 px-4 text-right font-black tracking-wide text-base">รวมสถิติทั่วทั้งระบบ</td>
+                            <td id="footerTotalTarget" class="py-4 px-3 text-right text-lg text-amber-600 dark:text-amber-500 font-black">701</td>
+                            <td id="footerTotalActual" class="py-4 px-3 text-right text-lg text-blue-600 dark:text-blue-500 font-black">315</td>
+                            <td id="footerTotalPercentage" class="py-4 px-3 text-right text-lg text-emerald-600 dark:text-emerald-500 font-black">44.94%</td>
+                            <td class="py-4 px-3 text-center">
+                                <span class="px-3 py-1 bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-400 rounded-lg text-xs font-black shadow-xs">
+                                    เรียลไทม์
+                                </span>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        </div>
+        <!-- ============================= -->
+        <!-- END INTERACTIVE DASHBOARD VIEW -->
+        <!-- ============================= -->
+
+        <!-- ============================================================ -->
+        <!-- OFFICIAL REPORT VIEW — replicates the reference image layout -->
+        <!-- ============================================================ -->
+        <div id="officialReportView" class="hidden">
+
+            <!-- Report toolbar: edit labels + download -->
+            <div class="mb-4 p-4 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/80 theme-transition">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase">หัวข้อรายงาน</label>
+                        <input type="text" id="reportTitleInput" oninput="renderOfficialReport()" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl" value="รายงานผลการขับเคลื่อนกิจกรรม เดิน วิ่ง ป้องกันอัมพาต เฉลิมพระเกียรติฯ อำเภอวังน้ำเขียว">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase">ชื่อพื้นที่หลัก (การ์ดซ้าย)</label>
+                        <input type="text" id="reportAreaNameInput" oninput="renderOfficialReport()" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl" value="อำเภอวังน้ำเขียว">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase">ชื่อคอลัมน์พื้นที่ย่อย</label>
+                        <input type="text" id="reportSubAreaLabelInput" oninput="renderOfficialReport()" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl" value="หน่วยงาน/องค์กร">
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <button onclick="downloadReportAsPNG()" class="px-4 py-2 text-xs font-bold rounded-xl bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> ดาวน์โหลดรายงานเป็นรูปภาพ PNG
+                    </button>
+                </div>
+            </div>
+
+            <!-- The actual report canvas that gets captured to PNG -->
+            <div id="reportCaptureArea" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden p-4 sm:p-5">
+
+                <!-- Report Header Banner -->
+                <div class="relative rounded-xl overflow-hidden mb-4 bg-gradient-to-r from-red-800 via-red-700 to-rose-600 px-5 py-4 flex items-center justify-between gap-4">
+                    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: repeating-linear-gradient(45deg, #fff 0, #fff 2px, transparent 2px, transparent 14px);"></div>
+                    <h1 id="reportHeaderTitle" class="relative z-10 text-white font-black text-sm sm:text-lg text-center flex-1 leading-snug">
+                        รายงานผลการขับเคลื่อนกิจกรรม เดิน วิ่ง ป้องกันอัมพาต เฉลิมพระเกียรติฯ อำเภอวังน้ำเขียว
+                    </h1>
+                    <div class="relative z-10 shrink-0 w-14 h-14 rounded-full bg-white text-red-700 flex flex-col items-center justify-center font-black shadow-lg border-2 border-red-200">
+                        <span class="text-base leading-none" aria-hidden="true">🏃</span>
+                        <span class="text-[10px] leading-none mt-0.5">WRB12</span>
+                    </div>
+                </div>
+
+                <!-- 3 Column Report Body -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+                    <!-- COLUMN 1: Registration summary card -->
+                    <div class="lg:col-span-3 flex flex-col gap-3">
+                        <div class="rounded-xl overflow-hidden border border-slate-200">
+                            <div class="bg-teal-800 text-white text-center text-xs font-bold py-2 px-2">
+                                ผลการสมัครเข้าร่วมกิจกรรม WRB12
+                            </div>
+                            <div class="p-3 text-center">
+                                <div id="reportAreaNameDisplay" class="text-lg font-black text-slate-900 mb-1">อำเภอวังน้ำเขียว</div>
+                                <div id="reportDateTimeDisplay" class="text-[11px] text-slate-400 mb-3">ข้อมูล ณ วันที่ - เวลา -</div>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div class="rounded-lg bg-emerald-50 border border-emerald-100 p-2.5">
+                                        <div class="text-[11px] font-bold text-slate-500">จำนวนผู้สมัคร</div>
+                                        <div class="flex items-baseline justify-center gap-1">
+                                            <span id="reportStatActual" class="text-2xl font-black text-blue-600">0</span>
+                                            <span class="text-xs text-slate-500">คน</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="rounded-lg bg-sky-50 border border-sky-100 p-2.5">
+                                        <div class="text-[11px] font-bold text-slate-500">ร้อยละจากเป้าหมาย</div>
+                                        <div class="flex items-baseline justify-center gap-1">
+                                            <span id="reportStatPercent" class="text-2xl font-black text-blue-600">0.00</span>
+                                            <span class="text-xs text-slate-500">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl overflow-hidden border border-slate-200">
+                            <div class="bg-teal-800 text-white text-center text-xs font-bold py-2 px-2">
+                                10 ลำดับที่มีผู้สมัครสูงสุด
+                            </div>
+                            <table class="w-full text-[11px]">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-600">
+                                        <th class="py-1.5 px-2 text-center font-bold w-8">ลำดับ</th>
+                                        <th class="py-1.5 px-2 text-left font-bold">ชื่อ</th>
+                                        <th class="py-1.5 px-2 text-right font-bold">จำนวน</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportTop10Body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- COLUMN 2: Full ranking table -->
+                    <div class="lg:col-span-4 rounded-xl overflow-hidden border border-slate-200 flex flex-col">
+                        <div id="reportHeaderCol2" class="bg-teal-800 text-white text-center text-xs font-bold py-2 px-2">
+                            ลำดับหน่วยงาน/องค์กรที่มีผู้สมัครสูงสุด
+                        </div>
+                        <div>
+                            <table class="w-full text-[11px]">
+                                <thead>
+                                    <tr class="bg-slate-800 text-white">
+                                        <th class="py-2 px-2 text-left font-bold" id="reportSubAreaLabelDisplay2">พื้นที่</th>
+                                        <th class="py-2 px-2 text-right font-bold">เป้าหมาย</th>
+                                        <th class="py-2 px-2 text-right font-bold">ผลงาน</th>
+                                        <th class="py-2 px-2 text-right font-bold">ร้อยละ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportMainTableBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                        <!-- Plain flex bar (not a table row) so it can never inherit table
+                             row-height/border-collapse quirks — solid high-contrast background
+                             guarantees it stays fully visible and legible at any zoom level. -->
+                        <div class="bg-emerald-700 px-3 py-3 flex items-center justify-between gap-3 flex-wrap">
+                            <span class="text-xs font-black text-white whitespace-nowrap">รวมทั้งหมด</span>
+                            <span class="flex items-center gap-3 text-xs font-black text-white whitespace-nowrap">
+                                <span>เป้าหมาย <span id="reportFooterTarget">0</span></span>
+                                <span>ผลงาน <span id="reportFooterActual">0</span></span>
+                                <span>ร้อยละ <span id="reportFooterPercent">0.00%</span></span>
+                            </span>
+                        </div>
+                        <div class="p-2.5 pt-4 text-[10px] text-slate-500 leading-relaxed border-t border-slate-200 bg-slate-50">
+                            หมายเหตุ: ตัวชี้วัดจัดอันดับจาก 1) ผลงานลงทะเบียนสะสมสูงสุด 2) ร้อยละความสำเร็จเทียบเป้าหมาย 3) ยอดผู้สมัครสะสมสูงสุด (ข้อมูล ณ วันที่จัดทำรายงาน)
+                        </div>
+                    </div>
+
+                    <!-- COLUMN 3: Percentage ranking chart with medals -->
+                    <div class="lg:col-span-5 rounded-xl overflow-hidden border border-slate-200 flex flex-col">
+                        <div id="reportHeaderCol3" class="bg-teal-800 text-white text-center text-xs font-bold py-2 px-2">
+                            ลำดับหน่วยงาน/องค์กรที่มีร้อยละผู้สมัครสูงสุด
+                        </div>
+                        <div class="p-3 relative flex-1">
+                            <p class="text-center text-[10px] italic text-slate-400 mb-2">ร้อยละผลงานการสมัคร WRB12 จากเป้าหมาย</p>
+
+                            <!-- Rank medal badges: positioned dynamically by JS (see positionReportMedals)
+                                 so each badge lines up with the actual row of the org it ranks, instead
+                                 of a fixed decorative stack. -->
+                            <div id="reportMedalLayer" class="absolute inset-0 pointer-events-none z-10"></div>
+
+                            <div style="height: 640px;" id="reportChartWrap">
+                                <canvas id="reportChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- ============================================================ -->
+        <!-- END OFFICIAL REPORT VIEW                                      -->
+        <!-- ============================================================ -->
+
+        <!-- Footer Credits -->
+        <footer class="text-center text-xs text-slate-400 dark:text-slate-500 pb-12 font-medium">
+            <p>© 2569 โครงการแสงนำใจไทยทั้งชาติ เดิน วิ่ง ปั่น ป้องกันอัมพาต ครั้งที่ 12 อำเภอวังน้ำเขียว จังหวัดนครราชสีมา</p>
+            <p class="mt-1.5">พัฒนาในรูปแบบ Interactive Data Studio | รองรับการเปลี่ยนธีม, คัดเลือกแบบฟอนต์, และบันทึกรูปภาพสรุปข้อมูลสมบูรณ์แบบ</p>
+        </footer>
+    </div>
+
+    <!-- ADVANCED CHART DECORATION MODAL -->
+    <div id="decorModalOverlay" class="hidden fixed inset-0 z-[60] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[90vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden theme-transition">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white shrink-0">
+                <h3 class="font-black text-base flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles"></i> แผงตกแต่งกราฟขั้นสูง</h3>
+                <button onclick="closeDecorModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 transition flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Tabs -->
+            <div id="decorTabBar" class="flex overflow-x-auto shrink-0 bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 px-2 pt-2 gap-1">
+                <button data-decor-tab="colors" onclick="switchDecorTab('colors')" class="decor-tab-btn px-3 py-2 text-xs font-bold rounded-t-lg whitespace-nowrap transition"><i class="fa-solid fa-palette mr-1"></i> สีสัน</button>
+                <button data-decor-tab="frame" onclick="switchDecorTab('frame')" class="decor-tab-btn px-3 py-2 text-xs font-bold rounded-t-lg whitespace-nowrap transition"><i class="fa-solid fa-vector-square mr-1"></i> กรอบ/พื้นหลัง</button>
+                <button data-decor-tab="text" onclick="switchDecorTab('text')" class="decor-tab-btn px-3 py-2 text-xs font-bold rounded-t-lg whitespace-nowrap transition"><i class="fa-solid fa-font mr-1"></i> ข้อความ</button>
+                <button data-decor-tab="bars" onclick="switchDecorTab('bars')" class="decor-tab-btn px-3 py-2 text-xs font-bold rounded-t-lg whitespace-nowrap transition"><i class="fa-solid fa-chart-simple mr-1"></i> เอฟเฟกต์แท่ง</button>
+                <button data-decor-tab="typesize" onclick="switchDecorTab('typesize')" class="decor-tab-btn px-3 py-2 text-xs font-bold rounded-t-lg whitespace-nowrap transition"><i class="fa-solid fa-text-height mr-1"></i> ขนาดตัวอักษร</button>
+            </div>
+
+            <!-- Tab Content (scrollable) -->
+            <div class="p-5 overflow-y-auto grow">
+
+                <!-- TAB: Colors -->
+                <div data-decor-panel="colors" class="decor-tab-panel space-y-4">
+                    <label class="flex items-center gap-2 cursor-pointer p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <input type="checkbox" id="colorModeToggle" onchange="toggleCustomColorMode(this.checked)" class="rounded text-fuchsia-600 focus:ring-fuchsia-500 h-4 w-4">
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200">ใช้ชุดสีกำหนดเอง แทนธีมสำเร็จรูป</span>
+                    </label>
+
+                    <div id="customColorFields" class="grid grid-cols-1 sm:grid-cols-3 gap-3 opacity-40 pointer-events-none transition">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">สีแท่งเป้าหมาย</label>
+                            <input type="color" id="customTargetColor" onchange="updateCustomColor('customTarget', this.value)" class="w-full h-10 rounded-lg cursor-pointer border border-slate-200 dark:border-slate-700">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">สีผลงาน (ยังไม่ถึงเป้า)</label>
+                            <input type="color" id="customActualColor" onchange="updateCustomColor('customActual', this.value)" class="w-full h-10 rounded-lg cursor-pointer border border-slate-200 dark:border-slate-700">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">สีผลงาน (บรรลุเป้า)</label>
+                            <input type="color" id="customAchievedColor" onchange="updateCustomColor('customAchieved', this.value)" class="w-full h-10 rounded-lg cursor-pointer border border-slate-200 dark:border-slate-700">
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-dashed border-slate-200 dark:border-slate-800">
+                        <label class="flex items-center gap-2 cursor-pointer py-1">
+                            <input type="checkbox" id="barGradientToggle" onchange="toggleBarGradient(this.checked)" class="rounded text-fuchsia-600 focus:ring-fuchsia-500 h-4 w-4">
+                            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">ไล่เฉดสีบนแท่งกราฟ (Gradient Fill)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TAB: Frame & Background -->
+                <div data-decor-panel="frame" class="decor-tab-panel space-y-4 hidden">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">รูปแบบกรอบกราฟ</label>
+                        <select id="frameStyleSelect" onchange="updateAdvancedField('frameStyle', this.value)" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+                            <option value="none">ไม่มีกรอบ</option>
+                            <option value="solid">เส้นทึบ</option>
+                            <option value="dashed">เส้นประ</option>
+                            <option value="double">กรอบคู่</option>
+                            <option value="glow">กรอบเรืองแสง (Glow)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">สีกรอบ / มุมตกแต่ง</label>
+                        <input type="color" id="frameColorInput" onchange="updateAdvancedField('frameColor', this.value)" class="w-full h-10 rounded-lg cursor-pointer border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">มุมตกแต่ง 4 มุม</label>
+                        <select id="cornerDecorSelect" onchange="updateAdvancedField('cornerDecor', this.value)" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+                            <option value="none">ไม่มี</option>
+                            <option value="ribbon">ริบบิ้นมุม</option>
+                            <option value="dots">จุดไข่ปลา</option>
+                            <option value="stars">ดาวตกแต่ง</option>
+                        </select>
+                    </div>
+                    <div class="pt-2 border-t border-dashed border-slate-200 dark:border-slate-800">
+                        <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">พื้นหลังกราฟ</label>
+                        <select id="bgModeSelect" onchange="updateAdvancedField('bgMode', this.value)" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuchsia-500 mb-3">
+                            <option value="none">ค่าเริ่มต้น (โปร่งใส)</option>
+                            <option value="solid">สีพื้นเดียว</option>
+                            <option value="gradient">ไล่เฉดสี</option>
+                            <option value="dots">ลวดลายจุด</option>
+                        </select>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">สีพื้นหลัง 1</label>
+                                <input type="color" id="bgColor1Input" onchange="updateAdvancedField('bgColor1', this.value)" class="w-full h-10 rounded-lg cursor-pointer border border-slate-200 dark:border-slate-700">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">สีพื้นหลัง 2 (ไล่เฉด/ลาย)</label>
+                                <input type="color" id="bgColor2Input" onchange="updateAdvancedField('bgColor2', this.value)" class="w-full h-10 rounded-lg cursor-pointer border border-slate-200 dark:border-slate-700">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: Text Decoration -->
+                <div data-decor-panel="text" class="decor-tab-panel space-y-4 hidden">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">หัวเรื่องกราฟแบบกำหนดเอง</label>
+                        <input type="text" id="customTitleInput" placeholder="เว้นว่างไว้เพื่อใช้หัวเรื่องเริ่มต้น" oninput="updateAdvancedField('customTitle', this.value)" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">คำโปรย/คำอธิบายแบบกำหนดเอง</label>
+                        <input type="text" id="customSubtitleInput" placeholder="เว้นว่างไว้เพื่อใช้คำโปรยเริ่มต้น" oninput="updateAdvancedField('customSubtitle', this.value)" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+                    </div>
+                    <div class="pt-2 border-t border-dashed border-slate-200 dark:border-slate-800">
+                        <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">ลายน้ำข้อความบนกราฟ</label>
+                        <input type="text" id="watermarkTextInput" placeholder="เช่น อบต.วังน้ำเขียว, DRAFT, ต้นฉบับ" oninput="updateAdvancedField('watermarkText', this.value)" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuchsia-500 mb-3">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">ขนาดตัวอักษรลายน้ำ</label>
+                                    <span id="watermarkSizeLabel" class="text-[10px] font-black text-fuchsia-500">40px</span>
+                                </div>
+                                <input type="range" id="watermarkSizeSlider" min="16" max="90" value="40" oninput="updateWatermarkSize(this.value)" class="w-full h-1.5 rounded-full accent-fuchsia-500 cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">ความโปร่งใสลายน้ำ</label>
+                                    <span id="watermarkOpacityLabel" class="text-[10px] font-black text-fuchsia-500">8%</span>
+                                </div>
+                                <input type="range" id="watermarkOpacitySlider" min="3" max="40" value="8" oninput="updateWatermarkOpacity(this.value)" class="w-full h-1.5 rounded-full accent-fuchsia-500 cursor-pointer">
+                            </div>
+                        </div>
+                        <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-3 mb-1.5 uppercase tracking-wider">สีลายน้ำ</label>
+                        <input type="color" id="watermarkColorInput" onchange="updateAdvancedField('watermarkColor', this.value)" class="w-full h-10 rounded-lg cursor-pointer border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <div class="pt-2 border-t border-dashed border-slate-200 dark:border-slate-800">
+                        <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">ตราประทับมุมกราฟ (เช่น "ฉบับร่าง", "อนุมัติแล้ว")</label>
+                        <div class="flex gap-3">
+                            <input type="text" id="stampTextInput" placeholder="เว้นว่างไว้หากไม่ต้องการ" oninput="updateAdvancedField('stampText', this.value)" class="flex-1 px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+                            <input type="color" id="stampColorInput" onchange="updateAdvancedField('stampColor', this.value)" class="w-14 h-10 rounded-lg cursor-pointer border border-slate-200 dark:border-slate-700 shrink-0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: Bar Effects -->
+                <div data-decor-panel="bars" class="decor-tab-panel space-y-4 hidden">
+                    <label class="flex items-center gap-2 cursor-pointer p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <input type="checkbox" id="barShadowToggle" onchange="updateAdvancedField('barShadow', this.checked)" class="rounded text-fuchsia-600 focus:ring-fuchsia-500 h-4 w-4">
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200">เพิ่มเงาให้แท่งกราฟ (ดูมีมิติ 3 มิติ)</span>
+                    </label>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">ลวดลายพื้นผิวแท่งกราฟ</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="updateAdvancedField('barPattern','solid')" data-pattern-btn="solid" class="pattern-btn py-2 rounded-lg border text-xs font-bold transition">ทึบเรียบ</button>
+                            <button type="button" onclick="updateAdvancedField('barPattern','striped')" data-pattern-btn="striped" class="pattern-btn py-2 rounded-lg border text-xs font-bold transition">ลายทแยง</button>
+                            <button type="button" onclick="updateAdvancedField('barPattern','dotted')" data-pattern-btn="dotted" class="pattern-btn py-2 rounded-lg border text-xs font-bold transition">ลายจุด</button>
+                        </div>
+                        <p class="text-[9px] text-slate-400 mt-1.5">*ลวดลายจะใช้ได้ชัดเจนที่สุดเมื่อปิดโหมดไล่เฉดสีด้านบน</p>
+                    </div>
+
+                    <div class="pt-2 border-t border-dashed border-slate-200 dark:border-slate-800">
+                        <label class="flex items-center gap-2 cursor-pointer py-1 mb-2">
+                            <input type="checkbox" id="showBarIconToggle" onchange="updateAdvancedField('showBarIcon', this.checked)" class="rounded text-fuchsia-600 focus:ring-fuchsia-500 h-4 w-4">
+                            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">แสดงสัญลักษณ์หน้าชื่อหน่วยงานที่บรรลุเป้าหมาย</span>
+                        </label>
+                        <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">สัญลักษณ์ที่ใช้ (อีโมจิ/ข้อความสั้นๆ)</label>
+                        <input type="text" id="barIconInput" maxlength="4" oninput="updateAdvancedField('barIconChar', this.value)" class="w-24 px-3 py-2 text-lg text-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+                    </div>
+                </div>
+
+                <!-- TAB: Font Size -->
+                <div data-decor-panel="typesize" class="decor-tab-panel space-y-3 hidden">
+                    <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">ขนาดตัวอักษรโดยรวมของกราฟ (ป้ายชื่อ/แกน/ตัวเลข/คำอธิบาย)</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button type="button" onclick="updateAdvancedField('fontScale','small')" data-fontscale-btn="small" class="fontscale-btn py-3 rounded-xl border text-xs font-bold transition flex flex-col items-center gap-1"><i class="fa-solid fa-a text-sm"></i>เล็ก</button>
+                        <button type="button" onclick="updateAdvancedField('fontScale','medium')" data-fontscale-btn="medium" class="fontscale-btn py-3 rounded-xl border text-sm font-bold transition flex flex-col items-center gap-1"><i class="fa-solid fa-a text-base"></i>ปกติ</button>
+                        <button type="button" onclick="updateAdvancedField('fontScale','large')" data-fontscale-btn="large" class="fontscale-btn py-3 rounded-xl border text-base font-bold transition flex flex-col items-center gap-1"><i class="fa-solid fa-a text-lg"></i>ใหญ่</button>
+                        <button type="button" onclick="updateAdvancedField('fontScale','xlarge')" data-fontscale-btn="xlarge" class="fontscale-btn py-3 rounded-xl border text-lg font-bold transition flex flex-col items-center gap-1"><i class="fa-solid fa-a text-xl"></i>ใหญ่พิเศษ</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 shrink-0">
+                <button onclick="resetAdvancedDecor()" class="px-3.5 py-2 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:hover:bg-red-900/40 text-red-500 font-bold rounded-xl text-xs transition flex items-center gap-1.5 border border-red-200/60 dark:border-red-900/40">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> ล้างค่าตกแต่งทั้งหมด
+                </button>
+                <button onclick="closeDecorModal()" class="px-5 py-2 bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-bold rounded-xl text-xs transition shadow-sm">
+                    เสร็จสิ้น
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-400 bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-800 dark:border-slate-100">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-500 text-xl"></i>
+        <span id="toastMessage" class="text-sm font-bold tracking-wide">ทำรายการสำเร็จ!</span>
+    </div>
+
+    <!-- CORE SYSTEM INTERACTION JAVASCRIPT -->
+    <script>
+        // Register the DataLabels plugin to Chart.js globally
+        Chart.register(ChartDataLabels);
+
+        // Core Original Dataset compiled from visual "ไม่มีชื่อ.png"
+        const defaultDataset = [
+            { id: 1, name: "ที่ทำการปกครองอำเภอวังน้ำเขียว", target: 7, actual: 0, percentage: 0 },
+            { id: 2, name: "สำนักงานสาธารณสุขอำเภอวังน้ำเขียว และ รพ.สต.สังกัดกระทรวงสาธารณสุข", target: 14, actual: 84, percentage: 600.00 },
+            { id: 3, name: "รพ.สต. สังกัด อบจ. นม.", target: 59, actual: 89, percentage: 150.85 },
+            { id: 4, name: "โรงพยาบาลวังน้ำเขียว", target: 50, actual: 71, percentage: 142.00 },
+            { id: 5, name: "สถานีตำรวจภูธรวังน้ำเขียว", target: 30, actual: 0, percentage: 0 },
+            { id: 6, name: "สถานีตำรวจภูธรอุดมทรัพย์", target: 30, actual: 0, percentage: 0 },
+            { id: 7, name: "สำนักงานพัฒนาชุมชนอำเภอวังน้ำเขียว", target: 4, actual: 0, percentage: 0 },
+            { id: 8, name: "สำนักงานปศุสัตว์อำเภอวังน้ำเขียว", target: 2, actual: 2, percentage: 100.00 },
+            { id: 9, name: "สัสดีอำเภอวังน้ำเขียว", target: 1, actual: 0, percentage: 0 },
+            { id: 10, name: "เกษตรอำเภอวังน้ำเขียว", target: 6, actual: 0, percentage: 0 },
+            { id: 11, name: "สรรพากรอำเภอวังน้ำเขียว", target: 1, actual: 0, percentage: 0 },
+            { id: 12, name: "ศูนย์ส่งเสริมการเรียนรู้อำเภอ (สกร.)", target: 17, actual: 11, percentage: 64.71 },
+            { id: 13, name: "ท้องถิ่น", target: 1, actual: 0, percentage: 0 },
+            { id: 14, name: "ศูนย์ประสานงาน อบจ.", target: 2, actual: 1, percentage: 50.00 },
+            { id: 15, name: "ธนาคารเพื่อการเกษตรและสหกรณ์การเกษตร", target: 5, actual: 0, percentage: 0 },
+            { id: 16, name: "โรงเรียนวังน้ำเขียวพิทยาคม", target: 15, actual: 0, percentage: 0 },
+            { id: 17, name: "โรงเรียนวังหมีพิทยาคม", target: 15, actual: 0, percentage: 0 },
+            { id: 18, name: "สำนักงานการไฟฟ้าส่วนภูมิภาคอำเภอวังน้ำเขียว", target: 5, actual: 0, percentage: 0 },
+            { id: 19, name: "เทศบาลตำบลศาลเจ้าพ่อ", target: 20, actual: 0, percentage: 0 },
+            { id: 20, name: "เทศบาลตำบลวังน้ำเขียว", target: 20, actual: 0, percentage: 0 },
+            { id: 21, name: "อบต.อุดมทรัพย์", target: 20, actual: 3, percentage: 15.00 },
+            { id: 22, name: "อบต.ไทยสามัคคี", target: 20, actual: 0, percentage: 0 },
+            { id: 23, name: "อบต.วังหมี", target: 20, actual: 0, percentage: 0 },
+            { id: 24, name: "อบต.ระเริง", target: 20, actual: 16, percentage: 80.00 },
+            { id: 25, name: "โรงเรียน ในสังกัด สพฐ.", target: 50, actual: 0, percentage: 0 },
+            { id: 26, name: "กำนัน ผู้ใหญ่บ้าน ผู้ช่วยผู้ใหญ่บ้าน", target: 166, actual: 2, percentage: 1.20 },
+            { id: 27, name: "อสม.", target: 100, actual: 35, percentage: 35.00 },
+            { id: 28, name: "เจ้าหน้าที่พลศึกษาอำเภอวังน้ำเขียว", target: 1, actual: 1, percentage: 100.00 },
+            { id: 29, name: "ประชาชน", target: 0, actual: 0, percentage: 0, isGeneralPublic: true }
+        ];
+
+        // System State
+        let dataset = [];
+        try {
+            const savedData = localStorage.getItem('wangnamkhiao-interactive-dataset-v3');
+            dataset = savedData ? JSON.parse(savedData) : JSON.parse(JSON.stringify(defaultDataset));
+        } catch (e) {
+            dataset = JSON.parse(JSON.stringify(defaultDataset));
+        }
+
+        // Configuration State
+        let currentChartMode = 'compare'; // 'compare', 'percent', or 'rankMedal'
+        let currentAxis = 'y'; // 'y' for horizontal, 'x' for vertical
+        let chartInstance = null;
+        let searchQuery = "";
+        let sortBy = "original";
+        let hideZero = false;
+
+        // Customization State
+        let activeFont = localStorage.getItem('wangnamkhiao-font') || 'sarabun';
+        let activeTheme = localStorage.getItem('wangnamkhiao-theme') || 'classic';
+        let activeRadius = localStorage.getItem('wangnamkhiao-radius') || 'rounded'; // 'rounded' or 'square'
+        let showGrid = localStorage.getItem('wangnamkhiao-grid') !== 'false'; // default to true
+
+        // Custom Chart Decoration Image (logo / watermark) State
+        let decorImageData = localStorage.getItem('wangnamkhiao-decor-image') || null; // base64 dataURL
+        let decorPosition = localStorage.getItem('wangnamkhiao-decor-pos') || 'topRight';
+        let decorSize = parseInt(localStorage.getItem('wangnamkhiao-decor-size')) || 14; // % of plot area
+        let decorOpacity = parseInt(localStorage.getItem('wangnamkhiao-decor-opacity')) || 90; // %
+        let decorImageObj = null; // cached HTMLImageElement, loaded async
+
+        // --- ADVANCED CHART DECORATION STATE ---
+        const advancedDecorDefaults = {
+            colorMode: 'theme',        // 'theme' | 'custom'
+            customTarget: '#f59e0b',
+            customActual: '#3b82f6',
+            customAchieved: '#10b981',
+            barGradient: false,
+            barShadow: false,
+            barPattern: 'solid',       // 'solid' | 'striped' | 'dotted'
+            showBarIcon: true,
+            barIconChar: '🏆',
+            frameStyle: 'none',        // 'none' | 'solid' | 'dashed' | 'double' | 'glow'
+            frameColor: '#0d9488',
+            cornerDecor: 'none',       // 'none' | 'ribbon' | 'dots' | 'stars'
+            bgMode: 'none',            // 'none' | 'solid' | 'gradient' | 'dots'
+            bgColor1: '#ffffff',
+            bgColor2: '#e0f2fe',
+            customTitle: '',
+            customSubtitle: '',
+            watermarkText: '',
+            watermarkSize: 40,
+            watermarkOpacity: 8,
+            watermarkColor: '#000000',
+            stampText: '',
+            stampColor: '#dc2626',
+            fontScale: 'medium'        // 'small' | 'medium' | 'large' | 'xlarge'
+        };
+        let advancedDecor = Object.assign({}, advancedDecorDefaults);
+        try {
+            const savedDecor = localStorage.getItem('wangnamkhiao-advanced-decor-v1');
+            if (savedDecor) advancedDecor = Object.assign({}, advancedDecorDefaults, JSON.parse(savedDecor));
+        } catch (e) {
+            advancedDecor = Object.assign({}, advancedDecorDefaults);
+        }
+        const fontScaleMap = { small: 0.85, medium: 1, large: 1.18, xlarge: 1.38 };
+        const originalChartTitle = "แผนภูมิแท่งเปรียบเทียบ เป้าหมาย vs ผลงานผู้ลงทะเบียนจริง";
+        const originalChartSubtitle = "สัญลักษณ์ 🏆 และแท่งสีพิเศษ หมายถึงทำผลงานบรรลุเป้าหมายตั้งแต่ 100% ขึ้นไป";
+        const originalPNGTitle = "ผลการลงทะเบียนเดิน วิ่ง ปั่น ป้องกันอัมพาต ครั้งที่ 12";
+        const originalPNGSubtitle = "เฉลิมพระเกียรติ อำเภอวังน้ำเขียว | สัญลักษณ์ 🏆 และแท่งสีพิเศษ หมายถึงทำผลงานบรรลุเป้าหมายตั้งแต่ 100% ขึ้นไป";
+        const patternFillCache = {};
+
+        // --- THEME DICTIONARY DESIGN TOKENS ---
+        const themeTokens = {
+            classic: { // Default Professional look
+                target: '#f59e0b', actualBlue: '#3b82f6', actualGreen: '#10b981', inactive: '#94a3b8'
+            },
+            corporate: { // Deep Slate and Royal Emerald
+                target: '#64748b', actualBlue: '#4f46e5', actualGreen: '#0d9488', inactive: '#cbd5e1'
+            },
+            neon: { // High energy color scheme
+                target: '#f43f5e', actualBlue: '#d946ef', actualGreen: '#06b6d4', inactive: '#71717a'
+            },
+            sunset: { // Deep warm shades
+                target: '#eab308', actualBlue: '#f97316', actualGreen: '#e11d48', inactive: '#d6d3d1'
+            },
+            pastel: { // Soft tones
+                target: '#fbcfe8', actualBlue: '#93c5fd', actualGreen: '#86efac', inactive: '#f1f5f9'
+            },
+            forest: { // Earthy forest and wood bark
+                target: '#d97706', actualBlue: '#059669', actualGreen: '#15803d', inactive: '#b45309'
+            },
+            luxury: { // Obsidian graphite and metallic imperial gold
+                target: '#78350f', actualBlue: '#b45309', actualGreen: '#d97706', inactive: '#451a03'
+            }
+        };
+
+        // Display toast alert message
+        function triggerToast(message, status = 'success') {
+            const toast = document.getElementById('toast');
+            const msgSpan = document.getElementById('toastMessage');
+            const icon = document.getElementById('toastIcon');
+
+            msgSpan.innerText = message;
+            
+            if (status === 'error') {
+                icon.className = "fa-solid fa-triangle-exclamation text-rose-500 text-xl";
+                toast.classList.replace('border-slate-800', 'border-rose-500');
+            } else {
+                icon.className = "fa-solid fa-circle-check text-emerald-500 text-xl";
+                toast.classList.replace('border-rose-500', 'border-slate-800');
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Save Current State to LocalStorage
+        function syncStateWithStorage() {
+            localStorage.setItem('wangnamkhiao-interactive-dataset-v3', JSON.stringify(dataset));
+        }
+
+        // Reset state to original data compiled from Excel capture
+        function resetToOriginalData() {
+            if (confirm("คุณแน่ใจหรือไม่ว่าต้องการคืนค่าข้อมูลเริ่มต้น? สถิติที่คุณแก้ไขไปทั้งหมดจะถูกเขียนทับ")) {
+                dataset = JSON.parse(JSON.stringify(defaultDataset));
+                syncStateWithStorage();
+                recomputeAllSystemKPIs();
+                triggerToast("รีเซ็ตข้อมูลสถิติกลับเป็นค่าตั้งต้นเรียบร้อยแล้ว!");
+            }
+        }
+
+        // Font customization logic
+        function handleFontChange(fontName) {
+            activeFont = fontName;
+            localStorage.setItem('wangnamkhiao-font', fontName);
+            
+            const body = document.getElementById('mainBody');
+            body.className = body.className.replace(/custom-font-\w+/g, '');
+            body.classList.add(`custom-font-${fontName}`);
+            
+            updateChart();
+            triggerToast(`เปลี่ยนฟอนต์รายงานเป็นสไตล์ "${fontName === 'sarabun' ? 'สารบรรณ' : fontName === 'kanit' ? 'คณิต' : 'มิตร'}" สำเร็จ!`);
+        }
+
+        // Initialize Font settings
+        document.getElementById('fontSelect').value = activeFont;
+
+        // Customization palette themes
+        function setThemeTemplate(themeKey) {
+            activeTheme = themeKey;
+            localStorage.setItem('wangnamkhiao-theme', themeKey);
+            
+            // Toggle highlight ring UI
+            document.querySelectorAll("[id^='palette-']").forEach(btn => {
+                btn.classList.remove('color-bubble-active', 'ring-4');
+            });
+            const activeBtn = document.getElementById(`palette-${themeKey}`);
+            if (activeBtn) {
+                activeBtn.classList.add('color-bubble-active', 'ring-4');
+            }
+            
+            updateChart();
+            triggerToast(`เปลี่ยนสีแผนภูมิธีม "${themeKey.toUpperCase()}" เรียบร้อยแล้ว`);
+        }
+
+        // Customize Bar Corner Radius
+        function setBarRadius(radiusStyle) {
+            activeRadius = radiusStyle;
+            localStorage.setItem('wangnamkhiao-radius', radiusStyle);
+            
+            const btnRounded = document.getElementById('barRounded');
+            const btnSquare = document.getElementById('barSquare');
+
+            if (radiusStyle === 'rounded') {
+                btnRounded.className = "flex-1 py-1 text-xs font-bold rounded-lg transition bg-white dark:bg-slate-700 shadow-xs text-slate-800 dark:text-white";
+                btnSquare.className = "flex-1 py-1 text-xs font-bold rounded-lg transition text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300";
+            } else {
+                btnSquare.className = "flex-1 py-1 text-xs font-bold rounded-lg transition bg-white dark:bg-slate-700 shadow-xs text-slate-800 dark:text-white";
+                btnRounded.className = "flex-1 py-1 text-xs font-bold rounded-lg transition text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300";
+            }
+            updateChart();
+        }
+
+        // Toggle Gridlines Visibility
+        function toggleGridlines(show) {
+            showGrid = show;
+            localStorage.setItem('wangnamkhiao-grid', show);
+            
+            const btnShow = document.getElementById('gridShow');
+            const btnHide = document.getElementById('gridHide');
+
+            if (show) {
+                btnShow.className = "flex-1 py-1 text-xs font-bold rounded-lg transition bg-white dark:bg-slate-700 shadow-xs text-slate-800 dark:text-white";
+                btnHide.className = "flex-1 py-1 text-xs font-bold rounded-lg transition text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300";
+            } else {
+                btnHide.className = "flex-1 py-1 text-xs font-bold rounded-lg transition bg-white dark:bg-slate-700 shadow-xs text-slate-800 dark:text-white";
+                btnShow.className = "flex-1 py-1 text-xs font-bold rounded-lg transition text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300";
+            }
+            updateChart();
+        }
+
+        // --- CUSTOM CHART DECORATION IMAGE (LOGO / WATERMARK) LOGIC ---
+
+        // Load a base64 dataURL into a cached Image object for canvas drawing
+        function loadDecorImageObject(dataUrl, callback) {
+            if (!dataUrl) { decorImageObj = null; if (callback) callback(); return; }
+            const img = new Image();
+            img.onload = function() {
+                decorImageObj = img;
+                if (callback) callback();
+            };
+            img.onerror = function() {
+                decorImageObj = null;
+                if (callback) callback();
+            };
+            img.src = dataUrl;
+        }
+
+        // Reflect current decor state into the sidebar UI controls
+        function refreshDecorUI() {
+            const dropzoneLabel = document.getElementById('decorDropLabel');
+            const previewWrap = document.getElementById('decorPreviewWrap');
+            const previewImg = document.getElementById('decorPreviewImg');
+            const emptyIcon = document.getElementById('decorEmptyIcon');
+            const controls = document.getElementById('decorControls');
+
+            if (decorImageData) {
+                previewWrap.classList.remove('hidden');
+                emptyIcon.classList.add('hidden');
+                previewImg.src = decorImageData;
+                dropzoneLabel.innerText = "เปลี่ยนรูปตกแต่งกราฟ";
+                controls.classList.remove('hidden');
+            } else {
+                previewWrap.classList.add('hidden');
+                emptyIcon.classList.remove('hidden');
+                dropzoneLabel.innerText = "อัปโหลดโลโก้ / ตราสัญลักษณ์";
+                controls.classList.add('hidden');
+            }
+
+            document.getElementById('decorSizeSlider').value = decorSize;
+            document.getElementById('decorSizeLabel').innerText = `${decorSize}%`;
+            document.getElementById('decorOpacitySlider').value = decorOpacity;
+            document.getElementById('decorOpacityLabel').innerText = `${decorOpacity}%`;
+
+            document.querySelectorAll('.decor-pos-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-decor-pos') === decorPosition;
+                btn.classList.toggle('bg-fuchsia-500', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('border-fuchsia-500', isActive);
+                btn.classList.toggle('bg-slate-100', !isActive);
+                btn.classList.toggle('dark:bg-slate-800', !isActive);
+                btn.classList.toggle('text-slate-500', !isActive);
+                btn.classList.toggle('dark:text-slate-400', !isActive);
+            });
+        }
+
+        // Handle file selection for the custom decoration image
+        function handleDecorImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                triggerToast("กรุณาเลือกไฟล์รูปภาพเท่านั้น (PNG, JPG, WEBP, SVG)", "error");
+                return;
+            }
+            if (file.size > 3 * 1024 * 1024) {
+                triggerToast("ไฟล์รูปภาพมีขนาดใหญ่เกินไป กรุณาเลือกไฟล์ไม่เกิน 3MB", "error");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                decorImageData = e.target.result;
+                localStorage.setItem('wangnamkhiao-decor-image', decorImageData);
+                loadDecorImageObject(decorImageData, () => {
+                    refreshDecorUI();
+                    updateChart();
+                    triggerToast("เพิ่มรูปตกแต่งกราฟสำเร็จ! ปรับตำแหน่งและขนาดได้ด้านล่าง");
+                });
+                event.target.value = '';
+            };
+            reader.onerror = function() {
+                triggerToast("ไม่สามารถอ่านไฟล์รูปภาพนี้ได้ กรุณาลองใหม่อีกครั้ง", "error");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Set decoration image anchor position on the chart
+        function setDecorPosition(pos) {
+            decorPosition = pos;
+            localStorage.setItem('wangnamkhiao-decor-pos', pos);
+            refreshDecorUI();
+            updateChart();
+        }
+
+        // Adjust decoration image size (% of plot area)
+        function handleDecorSizeChange(val) {
+            decorSize = parseInt(val);
+            localStorage.setItem('wangnamkhiao-decor-size', decorSize);
+            document.getElementById('decorSizeLabel').innerText = `${decorSize}%`;
+            updateChart();
+        }
+
+        // Adjust decoration image opacity
+        function handleDecorOpacityChange(val) {
+            decorOpacity = parseInt(val);
+            localStorage.setItem('wangnamkhiao-decor-opacity', decorOpacity);
+            document.getElementById('decorOpacityLabel').innerText = `${decorOpacity}%`;
+            updateChart();
+        }
+
+        // Remove the custom decoration image entirely
+        function removeDecorImage() {
+            decorImageData = null;
+            decorImageObj = null;
+            localStorage.removeItem('wangnamkhiao-decor-image');
+            refreshDecorUI();
+            updateChart();
+            triggerToast("ลบรูปตกแต่งกราฟเรียบร้อยแล้ว");
+        }
+
+        // Chart.js plugin: draws the custom decoration image onto the chart's plot area
+        function buildDecorationPlugin() {
+            return {
+                id: 'customImageDecoration',
+                afterDraw: (chart) => {
+                    if (!decorImageObj || !decorImageData) return;
+                    const { ctx, chartArea } = chart;
+                    if (!chartArea) return;
+
+                    const areaW = chartArea.right - chartArea.left;
+                    const areaH = chartArea.bottom - chartArea.top;
+                    const baseDim = Math.min(areaW, areaH);
+                    const naturalRatio = decorImageObj.naturalWidth / decorImageObj.naturalHeight || 1;
+
+                    let drawW = baseDim * (decorSize / 100) * 2.2;
+                    let drawH = drawW / naturalRatio;
+                    // Cap so it never dwarfs the plot area
+                    const maxW = areaW * 0.9;
+                    const maxH = areaH * 0.9;
+                    if (drawW > maxW) { drawW = maxW; drawH = drawW / naturalRatio; }
+                    if (drawH > maxH) { drawH = maxH; drawW = drawH * naturalRatio; }
+
+                    const margin = 14;
+                    let x, y;
+                    switch (decorPosition) {
+                        case 'topLeft':
+                            x = chartArea.left + margin; y = chartArea.top + margin; break;
+                        case 'bottomLeft':
+                            x = chartArea.left + margin; y = chartArea.bottom - drawH - margin; break;
+                        case 'bottomRight':
+                            x = chartArea.right - drawW - margin; y = chartArea.bottom - drawH - margin; break;
+                        case 'center':
+                            x = chartArea.left + (areaW - drawW) / 2; y = chartArea.top + (areaH - drawH) / 2; break;
+                        case 'topRight':
+                        default:
+                            x = chartArea.right - drawW - margin; y = chartArea.top + margin; break;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = decorOpacity / 100;
+                    try {
+                        ctx.drawImage(decorImageObj, x, y, drawW, drawH);
+                    } catch (e) { /* image not decodable, silently skip */ }
+                    ctx.restore();
+                }
+            };
+        }
+
+        // ============================================================
+        // ADVANCED CHART DECORATION ENGINE
+        // ============================================================
+
+        function getFontScaleMultiplier() {
+            return fontScaleMap[advancedDecor.fontScale] || 1;
+        }
+        function fs(baseSize) {
+            return Math.round(baseSize * getFontScaleMultiplier());
+        }
+
+        function persistAdvancedDecor() {
+            localStorage.setItem('wangnamkhiao-advanced-decor-v1', JSON.stringify(advancedDecor));
+        }
+
+        // Resolve the base hex color for a given bar "kind", respecting theme vs custom mode
+        function resolveBarColor(kind, item, theme) {
+            const custom = advancedDecor.colorMode === 'custom';
+            if (kind === 'target') return custom ? advancedDecor.customTarget : theme.target;
+            if (kind === 'actual') {
+                if (item.percentage >= 100) return custom ? advancedDecor.customAchieved : theme.actualGreen;
+                return custom ? advancedDecor.customActual : theme.actualBlue;
+            }
+            if (kind === 'percent') {
+                if (item.percentage >= 100) return custom ? advancedDecor.customAchieved : theme.actualGreen;
+                if (item.percentage > 0) return custom ? advancedDecor.customActual : theme.actualBlue;
+                return theme.inactive;
+            }
+            return '#999999';
+        }
+
+        // Build (and cache) a repeating canvas pattern for striped/dotted bar fills
+        function makePatternFill(ctx, colorHex, patternType) {
+            const cacheKey = colorHex + '_' + patternType;
+            if (patternFillCache[cacheKey]) return patternFillCache[cacheKey];
+
+            const size = 10;
+            const tile = document.createElement('canvas');
+            tile.width = size; tile.height = size;
+            const tctx = tile.getContext('2d');
+            tctx.fillStyle = colorHex + 'AA';
+            tctx.fillRect(0, 0, size, size);
+            tctx.strokeStyle = colorHex + 'FF';
+            tctx.fillStyle = colorHex + 'FF';
+            tctx.lineWidth = 2;
+
+            if (patternType === 'striped') {
+                tctx.beginPath();
+                tctx.moveTo(0, size); tctx.lineTo(size, 0);
+                tctx.moveTo(-size / 2, size / 2); tctx.lineTo(size / 2, -size / 2);
+                tctx.moveTo(size / 2, size * 1.5); tctx.lineTo(size * 1.5, size / 2);
+                tctx.stroke();
+            } else if (patternType === 'dotted') {
+                tctx.beginPath();
+                tctx.arc(size / 2, size / 2, 1.7, 0, Math.PI * 2);
+                tctx.fill();
+            }
+
+            const pattern = ctx.createPattern(tile, 'repeat');
+            patternFillCache[cacheKey] = pattern;
+            return pattern;
+        }
+
+        // Scriptable backgroundColor builder: supports flat colors, gradients and patterns,
+        // while keeping the achieved-vs-not-achieved coloring logic per data point.
+        function makeBarFillFn(kind, alphaHex, filteredData, theme) {
+            return function(context) {
+                const item = filteredData[context.dataIndex];
+                if (!item) return '#94a3b8' + alphaHex;
+                const baseHex = resolveBarColor(kind, item, theme);
+                const { chart } = context;
+                const { ctx, chartArea } = chart;
+                if (!chartArea) return baseHex + alphaHex;
+
+                if (advancedDecor.barGradient) {
+                    const gradient = (currentAxis === 'y')
+                        ? ctx.createLinearGradient(chartArea.left, 0, chartArea.right, 0)
+                        : ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+                    gradient.addColorStop(0, baseHex + '3D');
+                    gradient.addColorStop(1, baseHex + 'FF');
+                    return gradient;
+                }
+                if (advancedDecor.barPattern !== 'solid') {
+                    return makePatternFill(ctx, baseHex, advancedDecor.barPattern) || (baseHex + alphaHex);
+                }
+                return baseHex + alphaHex;
+            };
+        }
+
+        // Scriptable borderColor builder (always a flat resolved color)
+        function makeBarBorderFn(kind, filteredData, theme) {
+            return function(context) {
+                const item = filteredData[context.dataIndex];
+                return item ? resolveBarColor(kind, item, theme) : '#64748b';
+            };
+        }
+
+        // Build the label list for the chart's category axis, honoring the custom achievement icon
+        // and — in rankMedal mode — a medal emoji placed directly in front of the top-5 names
+        // (part of the normal text flow, so it can never overlap/collide with the label text).
+        function buildChartLabels(processed) {
+            const icon = (advancedDecor.barIconChar || '🏆').trim() || '🏆';
+            const medalEmojis = ['🥇', '🥈', '🥉', '🎖️', '🎖️'];
+            return processed.map((item, idx) => {
+                let label = item.name;
+                if (advancedDecor.showBarIcon && item.percentage >= 100) label = `${icon} ${label}`;
+                if (currentChartMode === 'rankMedal' && idx < 5) label = `${medalEmojis[idx]} ${label}`;
+                return label;
+            });
+        }
+
+        // Plugin: subtle drop-shadow behind each bar for a 3D-ish lift
+        function buildBarShadowPlugin() {
+            return {
+                id: 'barShadowEffect',
+                beforeDatasetDraw: (chart) => {
+                    if (!advancedDecor.barShadow) return;
+                    const ctx = chart.ctx;
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(0,0,0,0.35)';
+                    ctx.shadowBlur = 9;
+                    ctx.shadowOffsetX = 2;
+                    ctx.shadowOffsetY = 4;
+                },
+                afterDatasetDraw: (chart) => {
+                    if (!advancedDecor.barShadow) return;
+                    chart.ctx.restore();
+                }
+            };
+        }
+
+        // Plugin: draws a decorative frame around the whole canvas
+        function buildFramePlugin() {
+            return {
+                id: 'chartFrameDecoration',
+                afterDraw: (chart) => {
+                    if (advancedDecor.frameStyle === 'none') return;
+                    const { ctx, width, height } = chart;
+                    const pad = 8;
+                    ctx.save();
+                    ctx.strokeStyle = advancedDecor.frameColor;
+                    ctx.setLineDash(advancedDecor.frameStyle === 'dashed' ? [11, 7] : []);
+                    if (advancedDecor.frameStyle === 'glow') {
+                        ctx.shadowColor = advancedDecor.frameColor;
+                        ctx.shadowBlur = 18;
+                    }
+                    ctx.lineWidth = advancedDecor.frameStyle === 'double' ? 3 : 4;
+                    ctx.strokeRect(pad, pad, width - pad * 2, height - pad * 2);
+                    if (advancedDecor.frameStyle === 'double') {
+                        ctx.shadowBlur = 0;
+                        ctx.setLineDash([]);
+                        ctx.lineWidth = 1.5;
+                        ctx.strokeRect(pad + 7, pad + 7, width - (pad + 7) * 2, height - (pad + 7) * 2);
+                    }
+                    ctx.restore();
+                }
+            };
+        }
+
+        // Plugin: fills the whole canvas background (solid / gradient / dotted texture)
+        function buildBackgroundPlugin() {
+            return {
+                id: 'chartCustomBackground',
+                beforeDraw: (chart) => {
+                    if (advancedDecor.bgMode === 'none') return;
+                    const { ctx, width, height } = chart;
+                    ctx.save();
+                    if (advancedDecor.bgMode === 'solid') {
+                        ctx.fillStyle = advancedDecor.bgColor1;
+                        ctx.fillRect(0, 0, width, height);
+                    } else if (advancedDecor.bgMode === 'gradient') {
+                        const g = ctx.createLinearGradient(0, 0, width, height);
+                        g.addColorStop(0, advancedDecor.bgColor1);
+                        g.addColorStop(1, advancedDecor.bgColor2);
+                        ctx.fillStyle = g;
+                        ctx.fillRect(0, 0, width, height);
+                    } else if (advancedDecor.bgMode === 'dots') {
+                        ctx.fillStyle = advancedDecor.bgColor1;
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.fillStyle = advancedDecor.bgColor2;
+                        const gap = 22;
+                        for (let yy = gap / 2; yy < height; yy += gap) {
+                            for (let xx = gap / 2; xx < width; xx += gap) {
+                                ctx.beginPath();
+                                ctx.arc(xx, yy, 1.6, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
+                        }
+                    }
+                    ctx.restore();
+                }
+            };
+        }
+
+        // Small helper: draws a filled 5-point star at (cx, cy)
+        function drawDecorStar(ctx, cx, cy, r, color) {
+            ctx.save();
+            ctx.beginPath();
+            for (let i = 0; i < 10; i++) {
+                const angle = (Math.PI / 5) * i - Math.PI / 2;
+                const radius = i % 2 === 0 ? r : r / 2.3;
+                const x = cx + radius * Math.cos(angle);
+                const y = cy + radius * Math.sin(angle);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.globalAlpha = 0.85;
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // Plugin: draws decorative accents at the four canvas corners
+        function buildCornerPlugin() {
+            return {
+                id: 'chartCornerDecoration',
+                afterDraw: (chart) => {
+                    if (advancedDecor.cornerDecor === 'none') return;
+                    const { ctx, width, height } = chart;
+                    const color = advancedDecor.frameColor || '#0d9488';
+                    const corners = [[0, 0], [width, 0], [0, height], [width, height]];
+                    ctx.save();
+
+                    if (advancedDecor.cornerDecor === 'ribbon') {
+                        corners.forEach(([cx, cy]) => {
+                            const flipX = cx === 0 ? 1 : -1;
+                            const flipY = cy === 0 ? 1 : -1;
+                            ctx.save();
+                            ctx.translate(cx, cy);
+                            ctx.beginPath();
+                            ctx.moveTo(0, 0);
+                            ctx.lineTo(34 * flipX, 0);
+                            ctx.lineTo(0, 34 * flipY);
+                            ctx.closePath();
+                            ctx.fillStyle = color + '33';
+                            ctx.fill();
+                            ctx.strokeStyle = color;
+                            ctx.lineWidth = 2;
+                            ctx.stroke();
+                            ctx.restore();
+                        });
+                    } else if (advancedDecor.cornerDecor === 'dots') {
+                        corners.forEach(([cx, cy]) => {
+                            for (let i = 0; i < 3; i++) {
+                                const dx = cx === 0 ? 10 + i * 9 : -(10 + i * 9);
+                                const dy = cy === 0 ? 10 + i * 9 : -(10 + i * 9);
+                                ctx.beginPath();
+                                ctx.arc(cx + dx, cy + dy, 3, 0, Math.PI * 2);
+                                ctx.fillStyle = color + 'AA';
+                                ctx.fill();
+                            }
+                        });
+                    } else if (advancedDecor.cornerDecor === 'stars') {
+                        corners.forEach(([cx, cy]) => {
+                            const sx = cx === 0 ? 18 : width - 18;
+                            const sy = cy === 0 ? 18 : height - 18;
+                            drawDecorStar(ctx, sx, sy, 9, color);
+                        });
+                    }
+                    ctx.restore();
+                }
+            };
+        }
+
+        // Plugin: large, faint, diagonal watermark text across the plot area
+        function buildWatermarkTextPlugin() {
+            return {
+                id: 'chartWatermarkText',
+                afterDraw: (chart) => {
+                    if (!advancedDecor.watermarkText || !advancedDecor.watermarkText.trim()) return;
+                    const { ctx, width, height, chartArea } = chart;
+                    ctx.save();
+                    ctx.globalAlpha = advancedDecor.watermarkOpacity / 100;
+                    ctx.fillStyle = advancedDecor.watermarkColor;
+                    ctx.font = `900 ${advancedDecor.watermarkSize}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    const cx = chartArea ? (chartArea.left + chartArea.right) / 2 : width / 2;
+                    const cy = chartArea ? (chartArea.top + chartArea.bottom) / 2 : height / 2;
+                    ctx.translate(cx, cy);
+                    ctx.rotate(-Math.PI / 8);
+                    ctx.fillText(advancedDecor.watermarkText, 0, 0);
+                    ctx.restore();
+                }
+            };
+        }
+
+        // Plugin: rotated "official stamp" style badge text in the top-right corner
+        function buildStampPlugin() {
+            return {
+                id: 'chartStampDecoration',
+                afterDraw: (chart) => {
+                    if (!advancedDecor.stampText || !advancedDecor.stampText.trim()) return;
+                    const { ctx, width } = chart;
+                    ctx.save();
+                    ctx.translate(width - 100, 66);
+                    ctx.rotate(Math.PI / 11);
+                    ctx.font = '800 20px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    const textWidth = ctx.measureText(advancedDecor.stampText).width;
+                    const boxW = textWidth + 34, boxH = 42;
+                    ctx.strokeStyle = advancedDecor.stampColor;
+                    ctx.lineWidth = 3;
+                    ctx.globalAlpha = 0.9;
+                    ctx.strokeRect(-boxW / 2, -boxH / 2, boxW, boxH);
+                    ctx.fillStyle = advancedDecor.stampColor;
+                    ctx.fillText(advancedDecor.stampText, 0, 0);
+                    ctx.restore();
+                }
+            };
+        }
+
+        // Assemble the full stack of decoration plugins shared by both the live chart and PNG export
+        function buildAllDecorationPlugins() {
+            return [
+                buildBackgroundPlugin(),
+                buildBarShadowPlugin(),
+                buildDecorationPlugin(),
+                buildFramePlugin(),
+                buildCornerPlugin(),
+                buildWatermarkTextPlugin(),
+                buildStampPlugin()
+            ];
+        }
+
+        const chartTitleDefaultsByMode = {
+            compare: { icon: 'fa-chart-line', text: originalChartTitle, subtitle: originalChartSubtitle },
+            percent: { icon: 'fa-percent', text: 'แผนภูมิแท่งเปอร์เซ็นต์อัตราผลงานสำเร็จเมื่อเทียบกับเป้าหมาย (%)', subtitle: originalChartSubtitle },
+            rankMedal: { icon: 'fa-medal', text: 'ลำดับหน่วยงานที่มีร้อยละผู้สมัคร/ผลงานสูงสุด', subtitle: 'เรียงจากร้อยละสูงสุดไปต่ำสุด • เหรียญ 🥇🥈🥉🎖️🎖️ นำหน้าชื่อ 5 อันดับแรก' }
+        };
+
+        // Apply custom title/subtitle text onto the on-page chart heading (falls back to defaults)
+        function applyCustomTextLabels() {
+            const titleEl = document.getElementById('chartTitleText');
+            const subtitleEl = document.getElementById('chartSubtitleText');
+            const modeDefaults = chartTitleDefaultsByMode[currentChartMode] || chartTitleDefaultsByMode.compare;
+            if (titleEl) {
+                const customTitle = (advancedDecor.customTitle || '').trim();
+                titleEl.innerHTML = `<i class="fa-solid ${modeDefaults.icon} text-emerald-500"></i> ${customTitle || modeDefaults.text}`;
+            }
+            if (subtitleEl) {
+                subtitleEl.innerText = (advancedDecor.customSubtitle || '').trim() || modeDefaults.subtitle || originalChartSubtitle;
+            }
+        }
+
+        // --- Modal open/close & tab switching ---
+        function openDecorModal() {
+            refreshAdvancedDecorUI();
+            document.getElementById('decorModalOverlay').classList.remove('hidden');
+        }
+        function closeDecorModal() {
+            document.getElementById('decorModalOverlay').classList.add('hidden');
+        }
+        function switchDecorTab(tabName) {
+            document.querySelectorAll('.decor-tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-decor-tab') === tabName);
+            });
+            document.querySelectorAll('.decor-tab-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.getAttribute('data-decor-panel') !== tabName);
+            });
+        }
+
+        // Generic setter used by most modal controls: updates state, persists, redraws
+        function updateAdvancedField(field, value) {
+            advancedDecor[field] = value;
+            persistAdvancedDecor();
+            if (field === 'customTitle' || field === 'customSubtitle') applyCustomTextLabels();
+            refreshAdvancedDecorUI();
+            updateChart();
+        }
+
+        function toggleCustomColorMode(checked) {
+            advancedDecor.colorMode = checked ? 'custom' : 'theme';
+            persistAdvancedDecor();
+            refreshAdvancedDecorUI();
+            updateChart();
+        }
+        function updateCustomColor(field, value) {
+            advancedDecor[field] = value;
+            persistAdvancedDecor();
+            updateChart();
+        }
+        function toggleBarGradient(checked) {
+            advancedDecor.barGradient = checked;
+            persistAdvancedDecor();
+            updateChart();
+        }
+        function updateWatermarkSize(val) {
+            advancedDecor.watermarkSize = parseInt(val);
+            document.getElementById('watermarkSizeLabel').innerText = `${val}px`;
+            persistAdvancedDecor();
+            updateChart();
+        }
+        function updateWatermarkOpacity(val) {
+            advancedDecor.watermarkOpacity = parseInt(val);
+            document.getElementById('watermarkOpacityLabel').innerText = `${val}%`;
+            persistAdvancedDecor();
+            updateChart();
+        }
+
+        function resetAdvancedDecor() {
+            if (!confirm("ล้างค่าตกแต่งขั้นสูงทั้งหมด (สี กรอบ ข้อความ เอฟเฟกต์ ขนาดตัวอักษร) กลับเป็นค่าเริ่มต้น?")) return;
+            advancedDecor = Object.assign({}, advancedDecorDefaults);
+            persistAdvancedDecor();
+            applyCustomTextLabels();
+            refreshAdvancedDecorUI();
+            updateChart();
+            triggerToast("ล้างค่าตกแต่งขั้นสูงกลับเป็นค่าเริ่มต้นแล้ว");
+        }
+
+        // Sync every control inside the modal with the current advancedDecor state
+        function refreshAdvancedDecorUI() {
+            const d = advancedDecor;
+            document.getElementById('colorModeToggle').checked = d.colorMode === 'custom';
+            document.getElementById('customColorFields').classList.toggle('opacity-40', d.colorMode !== 'custom');
+            document.getElementById('customColorFields').classList.toggle('pointer-events-none', d.colorMode !== 'custom');
+            document.getElementById('customTargetColor').value = d.customTarget;
+            document.getElementById('customActualColor').value = d.customActual;
+            document.getElementById('customAchievedColor').value = d.customAchieved;
+            document.getElementById('barGradientToggle').checked = d.barGradient;
+
+            document.getElementById('frameStyleSelect').value = d.frameStyle;
+            document.getElementById('frameColorInput').value = d.frameColor;
+            document.getElementById('cornerDecorSelect').value = d.cornerDecor;
+            document.getElementById('bgModeSelect').value = d.bgMode;
+            document.getElementById('bgColor1Input').value = d.bgColor1;
+            document.getElementById('bgColor2Input').value = d.bgColor2;
+
+            document.getElementById('customTitleInput').value = d.customTitle;
+            document.getElementById('customSubtitleInput').value = d.customSubtitle;
+            document.getElementById('watermarkTextInput').value = d.watermarkText;
+            document.getElementById('watermarkSizeSlider').value = d.watermarkSize;
+            document.getElementById('watermarkSizeLabel').innerText = `${d.watermarkSize}px`;
+            document.getElementById('watermarkOpacitySlider').value = d.watermarkOpacity;
+            document.getElementById('watermarkOpacityLabel').innerText = `${d.watermarkOpacity}%`;
+            document.getElementById('watermarkColorInput').value = d.watermarkColor;
+            document.getElementById('stampTextInput').value = d.stampText;
+            document.getElementById('stampColorInput').value = d.stampColor;
+
+            document.getElementById('barShadowToggle').checked = d.barShadow;
+            document.getElementById('showBarIconToggle').checked = d.showBarIcon;
+            document.getElementById('barIconInput').value = d.barIconChar;
+
+            document.querySelectorAll('.pattern-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-pattern-btn') === d.barPattern);
+            });
+            document.querySelectorAll('.fontscale-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-fontscale-btn') === d.fontScale);
+            });
+
+            // Ensure the first tab is visibly active on first open
+            if (!document.querySelector('.decor-tab-btn.active')) switchDecorTab('colors');
+        }
+
+        // Kick off loading any previously-saved decoration image on page start
+        if (decorImageData) {
+            loadDecorImageObject(decorImageData, () => { if (chartInstance) updateChart(); });
+        }
+
+        // Dark Mode trigger events
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const htmlElement = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = htmlElement.classList.contains('dark');
+            if (isDark) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+                themeIcon.className = "fa-solid fa-moon text-lg";
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+                themeIcon.className = "fa-solid fa-sun text-lg";
+            }
+            updateChart();
+        });
+
+        if (localStorage.getItem('color-theme') === 'light') {
+            htmlElement.classList.remove('dark');
+            themeIcon.className = "fa-solid fa-moon text-lg";
+        }
+
+        // Event triggers for search, sort and zero values
+        document.getElementById('searchBar').addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderTable();
+            updateChart();
+        });
+
+        function handleSortChange() {
+            sortBy = document.getElementById('sortSelect').value;
+            renderTable();
+            updateChart();
+        }
+
+        function toggleHideZero() {
+            hideZero = document.getElementById('hideZeroCheckbox').checked;
+            renderTable();
+            updateChart();
+        }
+
+        function setChartMode(mode) {
+            currentChartMode = mode;
+            const btnCompare = document.getElementById('btnCompare');
+            const btnPercent = document.getElementById('btnPercent');
+            const btnRankMedal = document.getElementById('btnRankMedal');
+
+            const activeCls = "text-left px-3 py-2 text-xs font-semibold rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-900 transition flex items-center gap-2";
+            const inactiveCls = "text-left px-3 py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-750 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition flex items-center gap-2";
+
+            btnCompare.className = mode === 'compare' ? activeCls : inactiveCls;
+            btnPercent.className = mode === 'percent' ? activeCls : inactiveCls;
+            if (btnRankMedal) btnRankMedal.className = mode === 'rankMedal' ? activeCls : inactiveCls;
+
+            // The medal-ranking chart only makes sense sorted by highest percentage,
+            // drawn as a horizontal bar chart, so lock those settings automatically.
+            if (mode === 'rankMedal') {
+                sortBy = 'percentDesc';
+                const sortSelectEl = document.getElementById('sortSelect');
+                if (sortSelectEl) sortSelectEl.value = 'percentDesc';
+                if (currentAxis !== 'y') {
+                    currentAxis = 'y';
+                    const btnH = document.getElementById('axisH');
+                    const btnV = document.getElementById('axisV');
+                    if (btnH && btnV) {
+                        btnH.className = "px-2.5 py-1 text-xs font-bold rounded bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-white shadow-sm transition";
+                        btnV.className = "px-2.5 py-1 text-xs font-bold rounded text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition";
+                    }
+                }
+            }
+
+            applyCustomTextLabels();
+            renderTable();
+            updateChart();
+        }
+
+        function toggleAxis(axis) {
+            currentAxis = axis;
+            const btnH = document.getElementById('axisH');
+            const btnV = document.getElementById('axisV');
+            
+            if (axis === 'y') {
+                btnH.className = "px-2.5 py-1 text-xs font-bold rounded bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-white shadow-sm transition";
+                btnV.className = "px-2.5 py-1 text-xs font-bold rounded text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition";
+            } else {
+                btnV.className = "px-2.5 py-1 text-xs font-bold rounded bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-white shadow-sm transition";
+                btnH.className = "px-2.5 py-1 text-xs font-bold rounded text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition";
+            }
+            updateChart();
+        }
+
+        // Add new editable row to simulation table
+        function addNewTableRow() {
+            const nextId = dataset.length > 0 ? Math.max(...dataset.map(row => row.id)) + 1 : 1;
+            dataset.push({
+                id: nextId,
+                name: `ส่วนราชการ/กลุ่มงานใหม่ ${nextId}`,
+                target: 10,
+                actual: 0,
+                percentage: 0
+            });
+            syncStateWithStorage();
+            recomputeAllSystemKPIs();
+            triggerToast("เพิ่มหน่วยงาน/องค์กรจำลองแถวใหม่สำเร็จ!");
+        }
+
+        // Delete Row
+        function deleteTableRow(id) {
+            const index = dataset.findIndex(item => item.id === id);
+            if (index !== -1) {
+                dataset.splice(index, 1);
+                syncStateWithStorage();
+                recomputeAllSystemKPIs();
+                triggerToast("ลบแถวข้อมูลสถิติออกจากระบบแล้ว");
+            }
+        }
+
+        // Input cell modification callback
+        function handleCellEdit(id, property, val) {
+            const index = dataset.findIndex(item => item.id === id);
+            if (index === -1) return;
+
+            if (property === 'name') {
+                dataset[index].name = val;
+            } else {
+                const numericVal = Math.max(0, parseInt(val) || 0);
+                if (property === 'target') dataset[index].target = numericVal;
+                if (property === 'actual') dataset[index].actual = numericVal;
+
+                // Handle division by zero for percentage calculation
+                if (dataset[index].target === 0 && !dataset[index].isGeneralPublic) {
+                    dataset[index].percentage = dataset[index].actual > 0 ? 100 : 0;
+                } else if (!dataset[index].isGeneralPublic) {
+                    dataset[index].percentage = (dataset[index].actual / dataset[index].target) * 100;
+                } else {
+                    dataset[index].percentage = 0;
+                }
+            }
+            syncStateWithStorage();
+            recomputeAllSystemKPIs();
+        }
+
+        // Re-calculate statistics for footer and summaries
+        function recomputeAllSystemKPIs() {
+            let totalTarget = 0;
+            let totalActual = 0;
+            let activeCount = 0;
+            let topAgency = { name: "-", percentage: 0, target: 0, actual: 0 };
+
+            dataset.forEach(item => {
+                if (!item.isGeneralPublic) {
+                    totalTarget += item.target;
+                }
+                totalActual += item.actual;
+                if (item.actual > 0) activeCount++;
+                
+                // Track top performing agency excluding general public
+                if (!item.isGeneralPublic && item.target > 0 && item.percentage > topAgency.percentage) {
+                    topAgency = { name: item.name, percentage: item.percentage, target: item.target, actual: item.actual };
+                }
+            });
+
+            const overallPct = totalTarget > 0 ? (totalActual / totalTarget) * 100 : 0;
+            const activePct = dataset.length > 0 ? (activeCount / dataset.length) * 100 : 0;
+
+            // DOM Updates
+            document.getElementById('statActualTotal').innerText = totalActual;
+            document.getElementById('statTargetTotalLabel').innerText = `/ ${totalTarget} ราย`;
+            document.getElementById('progressBarTotal').style.width = `${Math.min(100, overallPct)}%`;
+            document.getElementById('statPercentageTotal').innerText = `${overallPct.toFixed(2)}%`;
+
+            document.getElementById('statTopAgencyName').innerText = topAgency.percentage > 0 ? topAgency.name : "-";
+            document.getElementById('statTopAgencyPercentage').innerText = `${topAgency.percentage.toFixed(2)}%`;
+            document.getElementById('statTopAgencyDetails').innerText = `(เป้า ${topAgency.target} | ลงจริง ${topAgency.actual})`;
+
+            document.getElementById('statTargetTotal').innerText = totalTarget;
+            document.getElementById('statTotalRows').innerHTML = `<i class="fa-solid fa-circle-info mr-1 text-amber-500"></i> จากทั้งหมด ${dataset.length} ส่วนงาน`;
+
+            document.getElementById('statActiveCount').innerText = activeCount;
+            document.getElementById('statTotalCountLabel').innerText = `/ ${dataset.length} หน่วยงาน`;
+            document.getElementById('progressBarActive').style.width = `${Math.min(100, activePct)}%`;
+            document.getElementById('statActivePercentage').innerText = `${activePct.toFixed(2)}%`;
+            document.getElementById('footerTotalTarget').innerText = totalTarget;
+            document.getElementById('footerTotalActual').innerText = totalActual;
+            document.getElementById('footerTotalPercentage').innerText = `${overallPct.toFixed(2)}%`;
+
+            renderTable();
+            updateChart();
+            if (currentViewMode === 'report') renderOfficialReport();
+        }
+
+        // Client-side Excel uploading parsing engine
+        function handleExcelUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+
+                    // Scan EVERY sheet and score how well its header row matches the expected
+                    // report columns (หน่วยงาน / เป้าหมาย / ผลงาน) — real workbooks from the field
+                    // often carry an old/incompatible sheet first (e.g. a past event's raw list
+                    // named "Sheet1") and keep the actual summary table on a differently-named
+                    // sheet (e.g. "วิเคราะห์"). Always reading SheetNames[0] would silently import
+                    // the wrong table, so instead we pick whichever sheet scores highest.
+                    let best = null; // { sheetName, rawRows, headerRowIndex, nameCol, targetCol, actualCol, score }
+
+                    for (const sheetName of workbook.SheetNames) {
+                        const sheet = workbook.Sheets[sheetName];
+                        const rawRows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+                        if (!rawRows || rawRows.length < 2) continue;
+
+                        let headerRowIndex = -1;
+                        let nameCol = -1, targetCol = -1, actualCol = -1;
+
+                        for (let r = 0; r < Math.min(rawRows.length, 15); r++) {
+                            const row = rawRows[r];
+                            if (!row) continue;
+                            let rNameCol = -1, rTargetCol = -1, rActualCol = -1;
+                            for (let c = 0; c < row.length; c++) {
+                                const val = String(row[c] || '').trim();
+                                if (val.includes("หน่วยงาน") || val.includes("ชื่อ") || val.includes("องค์กร")) rNameCol = c;
+                                if (val.includes("เป้าหมาย") || val.includes("เป้า")) rTargetCol = c;
+                                if (val.includes("ผลงาน") || val.includes("จริง") || val.includes("ลงทะเบียน")) rActualCol = c;
+                            }
+                            // Best possible header row: has the name column AND at least one of target/actual
+                            if (rNameCol !== -1 && (rTargetCol !== -1 || rActualCol !== -1)) {
+                                headerRowIndex = r; nameCol = rNameCol; targetCol = rTargetCol; actualCol = rActualCol;
+                                break;
+                            }
+                            // Otherwise remember the loosest match (name column only) as a fallback
+                            if (headerRowIndex === -1 && rNameCol !== -1) {
+                                headerRowIndex = r; nameCol = rNameCol; targetCol = rTargetCol; actualCol = rActualCol;
+                            }
+                        }
+
+                        if (headerRowIndex === -1) continue;
+
+                        const score = (nameCol !== -1 ? 1 : 0) + (targetCol !== -1 ? 1 : 0) + (actualCol !== -1 ? 1 : 0);
+                        if (!best || score > best.score) {
+                            best = { sheetName, rawRows, headerRowIndex, nameCol, targetCol, actualCol, score };
+                        }
+                        if (score === 3) break; // a sheet with all three columns found — good enough
+                    }
+
+                    if (!best) {
+                        triggerToast("ไม่พบชีตที่มีโครงสร้างคอลัมน์ที่รองรับในไฟล์นี้", "error");
+                        return;
+                    }
+
+                    const { rawRows, headerRowIndex } = best;
+                    let { nameCol, targetCol, actualCol } = best;
+                    if (nameCol === -1) nameCol = 1;
+                    if (targetCol === -1) targetCol = 2;
+                    if (actualCol === -1) actualCol = 3;
+
+                    const importedDataset = [];
+                    let itemCounter = 1;
+
+                    for (let r = headerRowIndex + 1; r < rawRows.length; r++) {
+                        const row = rawRows[r];
+                        if (!row || row.length === 0) continue;
+
+                        const name = String(row[nameCol] || '').trim();
+                        // Skip totals/summary rows — widened to catch variants like "รวมจำนวนทั้งหมด"
+                        // (previously only "รวมทั้งหมด" / "รวมสถิติ" were caught, which missed rows
+                        // phrased differently and imported the grand-total row as if it were an org)
+                        // Skip totals/summary rows ("รวมจำนวนทั้งหมด" etc.) and footnote rows
+                        // (e.g. "*** หมายเหตุ ตามจำนวนข้าราชการในสังกัด") — real workbooks place
+                        // these footnotes in the very same column as the org name, so without this
+                        // check they'd be imported as a bogus organization with 0/0.
+                        const trimmedName = name.replace(/^\*+\s*/, '').trim();
+                        if (!name || name.includes("รวม") || name.includes("หมายเหตุ") || name.startsWith("*") || trimmedName === '') continue;
+
+                        const target = parseInt(row[targetCol]) || 0;
+                        const actual = parseInt(row[actualCol]) || 0;
+                        const isGen = name.includes("ประชาชน") && target === 0;
+                        const pct = (!isGen && target > 0) ? (actual / target) * 100 : 0;
+
+                        importedDataset.push({
+                            id: itemCounter++,
+                            name: name,
+                            target: target,
+                            actual: actual,
+                            percentage: pct,
+                            isGeneralPublic: isGen
+                        });
+                    }
+
+                    if (importedDataset.length === 0) {
+                        triggerToast("สแกนโครงสร้างคอลัมน์ไม่พบชุดข้อมูลที่เป็นประโยชน์", "error");
+                        return;
+                    }
+
+                    dataset = importedDataset;
+                    syncStateWithStorage();
+                    recomputeAllSystemKPIs();
+                    triggerToast(`อัปเดตสถิติสำเร็จ! นำเข้าแล้วทั้งหมด ${importedDataset.length} แถว จากชีต "${best.sheetName}"`);
+                    event.target.value = ''; // clear input
+                } catch (error) {
+                    console.error(error);
+                    triggerToast("เกิดข้อผิดพลาดทางเทคนิคในการอ่านไฟล์ Excel", "error");
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // Clipboard TSV formatting for copy-pasting to Excel
+        function copyToClipboardTSV() {
+            let tsv = "ลำดับ\tหน่วยงาน/องค์กร\tเป้าหมาย (ราย)\tผลงานลงทะเบียนจริง (ราย)\tคิดเป็นร้อยละความสำเร็จ\n";
+            dataset.forEach(item => {
+                const trg = item.isGeneralPublic ? '0' : item.target;
+                const pct = item.isGeneralPublic ? '0.00%' : `${item.percentage.toFixed(2)}%`;
+                tsv += `${item.id}\t${item.name}\t${trg}\t${item.actual}\t${pct}\n`;
+            });
+
+            const textarea = document.createElement("textarea");
+            textarea.value = tsv;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    triggerToast("คัดลอกตารางจำลองลงคลิปบอร์ดแล้ว! ไปกด Ctrl+V ใน Excel ได้เลย");
+                } else {
+                    triggerToast("การคัดลอกล้มเหลว กรุณาดาวน์โหลดไฟล์ .CSV ไปใช้งานทดแทน", "error");
+                }
+            } catch (err) {
+                triggerToast("เบราว์เซอร์ไม่รองรับคำสั่งคัดลอกโดยอัตโนมัติ", "error");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // CSV export logic with Thai BOM
+        function downloadCSVData() {
+            let csvContent = "\uFEFF"; // BOM for Thai text support in Excel
+            csvContent += "ลำดับ,หน่วยงาน/องค์กร,เป้าหมาย (ราย),ผลงานลงทะเบียนจริง (ราย),คิดเป็นร้อยละ\n";
+
+            dataset.forEach(item => {
+                const trg = item.isGeneralPublic ? '0' : item.target;
+                const pct = item.isGeneralPublic ? '0.00%' : `${item.percentage.toFixed(2)}%`;
+                const cleanedName = item.name.includes(',') ? `"${item.name}"` : item.name;
+                csvContent += `${item.id},${cleanedName},${trg},${item.actual},${pct}\n`;
+            });
+
+            const link = document.createElement("a");
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            link.href = URL.createObjectURL(blob);
+            link.download = "ตารางสถิติ_เดินวิ่งปั่น_วังน้ำเขียว_จำลอง.csv";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            triggerToast("ส่งออกไฟล์สถิติ CSV เป็นที่เรียบร้อย");
+        }
+
+        // Filter and Sort Process helper
+        function filterAndSortData() {
+            let filtered = dataset.filter(item => {
+                const matchedQuery = item.name.toLowerCase().includes(searchQuery);
+                const hasResults = hideZero ? item.actual > 0 : true;
+                return matchedQuery && hasResults;
+            });
+
+            if (sortBy === 'actualDesc') {
+                filtered.sort((a, b) => b.actual - a.actual);
+            } else if (sortBy === 'actualAsc') {
+                filtered.sort((a, b) => a.actual - b.actual);
+            } else if (sortBy === 'percentDesc') {
+                filtered.sort((a, b) => b.percentage - a.percentage);
+            } else if (sortBy === 'targetDesc') {
+                filtered.sort((a, b) => b.target - a.target);
+            } else {
+                filtered.sort((a, b) => a.id - b.id);
+            }
+            return filtered;
+        }
+
+        // Build datasets config mapping design tokens
+        function createChartConfig(filteredData) {
+            const targets = filteredData.map(item => item.target);
+            const actuals = filteredData.map(item => item.actual);
+            const percentages = filteredData.map(item => item.percentage);
+            
+            const theme = themeTokens[activeTheme];
+            const borderRadius = activeRadius === 'rounded' ? 8 : 0;
+            const barThickness = currentAxis === 'y' ? 14 : 'flex';
+
+            if (currentChartMode === 'compare') {
+                return [
+                    {
+                        label: 'เป้าหมายสถิติ (ราย)',
+                        data: targets,
+                        backgroundColor: makeBarFillFn('target', 'A3', filteredData, theme),
+                        borderColor: makeBarBorderFn('target', filteredData, theme),
+                        borderWidth: 1.5,
+                        borderRadius: borderRadius,
+                        barThickness: barThickness,
+                        maxBarThickness: 18
+                    },
+                    {
+                        label: 'ผู้ลงทะเบียนจริงสะสม (ราย)',
+                        data: actuals,
+                        backgroundColor: makeBarFillFn('actual', 'D4', filteredData, theme),
+                        borderColor: makeBarBorderFn('actual', filteredData, theme),
+                        borderWidth: 1.5,
+                        borderRadius: borderRadius,
+                        barThickness: barThickness,
+                        maxBarThickness: 18
+                    }
+                ];
+            } else {
+                return [
+                    {
+                        label: 'อัตราความสำเร็จของเป้าสะสม (%)',
+                        data: percentages,
+                        backgroundColor: makeBarFillFn('percent', 'CC', filteredData, theme),
+                        borderColor: makeBarBorderFn('percent', filteredData, theme),
+                        borderWidth: 1.5,
+                        borderRadius: borderRadius,
+                        barThickness: barThickness === 'flex' ? 'flex' : 16,
+                        maxBarThickness: 24
+                    }
+                ];
+            }
+        }
+
+        // Render and draw interactive ChartJS
+        function updateChart() {
+            const processed = filterAndSortData();
+            const labels = buildChartLabels(processed);
+            applyCustomTextLabels();
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#f1f5f9' : '#0f172a';
+            const gridColor = showGrid ? (isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)') : 'rgba(0,0,0,0)';
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            const datasets = createChartConfig(processed);
+
+            // Responsive Heights calculation
+            const isMobile = window.innerWidth < 640;
+            const containerHeight = Math.max(processed.length * (isMobile ? 38 : 58), 450);
+
+            if (currentAxis === 'y') {
+                document.getElementById('mainChart').parentNode.style.height = `${containerHeight}px`;
+            } else {
+                document.getElementById('mainChart').parentNode.style.height = `520px`;
+            }
+
+            // Map current global selected font to ChartJS config
+            const selectedFontName = activeFont === 'sarabun' ? 'Sarabun' : activeFont === 'kanit' ? 'Kanit' : 'Mitr';
+            const framePad = advancedDecor.frameStyle !== 'none' ? 16 : 0;
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: { labels: labels, datasets: datasets },
+                plugins: [ChartDataLabels, ...buildAllDecorationPlugins()], // CRITICAL FIX: Explicitly register plugin inside the Chart instance
+                options: {
+                    indexAxis: currentAxis,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    layout: {
+                        padding: {
+                            right: (currentAxis === 'y' ? 120 : 15) + framePad,
+                            top: (currentAxis === 'x' ? 45 : 15) + framePad,
+                            left: framePad,
+                            bottom: framePad
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: textColor,
+                                font: { family: selectedFontName, size: fs(15), weight: 'bold' }
+                            }
+                        },
+                        tooltip: {
+                            titleFont: { family: selectedFontName, size: fs(16), weight: 'bold' },
+                            bodyFont: { family: selectedFontName, size: fs(14) },
+                            padding: 14,
+                            borderRadius: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label ? context.dataset.label + ': ' : '';
+                                    label += currentAxis === 'y' ? context.parsed.x : context.parsed.y;
+                                    if (currentChartMode === 'compare' && context.datasetIndex === 1) {
+                                        const pct = processed[context.dataIndex].isGeneralPublic ? 'N/A' : `${processed[context.dataIndex].percentage.toFixed(1)}%`;
+                                        label += ` (${pct})`;
+                                    } else if (currentChartMode === 'percent' || currentChartMode === 'rankMedal') {
+                                        label += '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        },
+                        datalabels: {
+                            display: true,
+                            color: textColor,
+                            anchor: 'end',
+                            align: 'end',
+                            offset: 6,
+                            font: { family: selectedFontName, size: fs(15), weight: '900' },
+                            formatter: function(value, context) {
+                                if (value === 0) return '';
+                                if (currentChartMode === 'percent' || currentChartMode === 'rankMedal') return value.toFixed(1) + '%';
+                                
+                                // Render cleanly inside target & actual results comparison mode
+                                if (currentChartMode === 'compare') {
+                                    if (context.datasetIndex === 1) { // actuals dataset index
+                                        const item = processed[context.dataIndex];
+                                        return item.isGeneralPublic ? value : `${value} (${item.percentage.toFixed(0)}%)`;
+                                    }
+                                    return value; // display target value cleanly
+                                }
+                                return value;
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: gridColor },
+                            grace: currentAxis === 'x' ? '15%' : 0,
+                            ticks: {
+                                color: textColor,
+                                font: { family: selectedFontName, size: fs(13), weight: 'bold' }
+                            }
+                        },
+                        y: {
+                            grid: { color: gridColor },
+                            grace: currentAxis === 'y' ? '15%' : 0,
+                            ticks: {
+                                color: textColor,
+                                font: { family: selectedFontName, size: fs(16), weight: '800' },
+                                callback: function(value) {
+                                    const lbl = this.getLabelForValue(value);
+                                    return currentAxis === 'x' && lbl.length > 15 ? lbl.substring(0, 15) + '...' : lbl;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // High quality Chart image download (forcing horizontal layout for presentations)
+        function downloadChartAsPNG() {
+            const processed = filterAndSortData();
+            const labels = buildChartLabels(processed);
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const bgColor = isDark ? '#0f172a' : '#ffffff';
+            const textColor = isDark ? '#f8fafc' : '#0f172a';
+            const gridColor = showGrid ? (isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)') : 'rgba(0,0,0,0)';
+            
+            const selectedFontName = activeFont === 'sarabun' ? 'Sarabun' : activeFont === 'kanit' ? 'Kanit' : 'Mitr';
+
+            const tempCanvas = document.createElement('canvas');
+            // High DPI Canvas sizes for sharp presentation slides
+            tempCanvas.width = 1920;
+            tempCanvas.height = Math.max(1080, processed.length * 60 + 300);
+            tempCanvas.style.position = 'fixed';
+            tempCanvas.style.left = '-9999px';
+            document.body.appendChild(tempCanvas);
+
+            const datasets = createChartConfig(processed);
+
+            const tempChart = new Chart(tempCanvas.getContext('2d'), {
+                type: 'bar',
+                data: { labels: labels, datasets: datasets },
+                plugins: [
+                    {
+                        id: 'export_bg',
+                        beforeDraw: (c) => {
+                            const x = c.canvas.getContext('2d');
+                            x.save();
+                            x.fillStyle = bgColor;
+                            x.fillRect(0,0,c.width,c.height);
+                            x.restore();
+                        }
+                    },
+                    ChartDataLabels,
+                    ...buildAllDecorationPlugins()
+                ],
+                options: {
+                    indexAxis: 'y', // force horizontal layout
+                    responsive: false,
+                    animation: false,
+                    layout: {
+                        padding: { right: 150, left: 40, top: 40, bottom: 40 }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: (advancedDecor.customTitle || '').trim() || (currentChartMode === 'rankMedal' ? chartTitleDefaultsByMode.rankMedal.text : originalPNGTitle),
+                            color: textColor,
+                            font: { family: selectedFontName, size: fs(34), weight: '900' },
+                            padding: { top: 20, bottom: 8 }
+                        },
+                        subtitle: {
+                            display: true,
+                            text: (advancedDecor.customSubtitle || '').trim() || (currentChartMode === 'rankMedal' ? chartTitleDefaultsByMode.rankMedal.subtitle : originalPNGSubtitle),
+                            color: isDark ? '#cbd5e1' : '#475569',
+                            font: { family: selectedFontName, size: fs(18), weight: '600' },
+                            padding: { bottom: 40 }
+                        },
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: textColor,
+                                font: { family: selectedFontName, size: fs(18), weight: 'bold' }
+                            }
+                        },
+                        datalabels: {
+                            display: true,
+                            color: textColor,
+                            anchor: 'end',
+                            align: 'end',
+                            offset: 8,
+                            font: { family: selectedFontName, size: fs(17), weight: '900' },
+                            formatter: function(value, context) {
+                                if (value === 0) return '';
+                                if (currentChartMode === 'percent' || currentChartMode === 'rankMedal') return value.toFixed(1) + '%';
+                                
+                                if (currentChartMode === 'compare') {
+                                    if (context.datasetIndex === 1) { // actuals dataset index
+                                        const item = processed[context.dataIndex];
+                                        return item.isGeneralPublic ? value : `${value} (${item.percentage.toFixed(0)}%)`;
+                                    }
+                                    return value; // display target value cleanly
+                                }
+                                return value;
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: gridColor },
+                            ticks: {
+                                color: textColor,
+                                font: { family: selectedFontName, size: fs(15), weight: 'bold' }
+                            }
+                        },
+                        y: {
+                            grid: { color: gridColor },
+                            ticks: {
+                                color: textColor,
+                                font: { family: selectedFontName, size: fs(18), weight: '800' }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const link = document.createElement('a');
+            link.download = `แผนภูมิ_เดินวิ่งปั่น_วังน้ำเขียว_ธีม_${activeTheme}.png`;
+            link.href = tempChart.toBase64Image();
+            document.body.appendChild(link);
+            link.click();
+            
+            document.body.removeChild(link);
+            tempChart.destroy();
+            document.body.removeChild(tempCanvas);
+            triggerToast("บันทึกรูปภาพสถิติแบบ High-Resolution แนวนอนสำเร็จแล้ว!");
+        }
+
+        // Freeze every element's *currently rendering* border/outline/shadow as explicit inline
+        // style right before a DOM->PNG capture. Works around a dom-to-image quirk where its
+        // internal style-cloning step can sometimes resurrect the browser/Tailwind-preflight
+        // default border (border-style:solid, border-width:0 — normally invisible) as a visible
+        // box around plain text elements if the zero width doesn't get carried over correctly.
+        // Elements that genuinely have a border on screen are pinned to that exact same border,
+        // so nothing about the intended design changes — only the "should be invisible" case is
+        // guaranteed to actually stay invisible in the export. Returns a function that restores
+        // the original inline styles afterward.
+        function freezeStyleForExport(root) {
+            const touched = [];
+            root.querySelectorAll('*').forEach(el => {
+                touched.push([el, el.getAttribute('style')]);
+                const cs = window.getComputedStyle(el);
+                el.style.setProperty('outline', 'none', 'important');
+                el.style.setProperty('box-shadow', (cs.boxShadow && cs.boxShadow !== 'none') ? cs.boxShadow : 'none', 'important');
+                ['top', 'right', 'bottom', 'left'].forEach(side => {
+                    const width = cs.getPropertyValue(`border-${side}-width`);
+                    const style = cs.getPropertyValue(`border-${side}-style`);
+                    const color = cs.getPropertyValue(`border-${side}-color`);
+                    if (parseFloat(width) > 0 && style !== 'none') {
+                        el.style.setProperty(`border-${side}-width`, width, 'important');
+                        el.style.setProperty(`border-${side}-style`, style, 'important');
+                        el.style.setProperty(`border-${side}-color`, color, 'important');
+                    } else {
+                        el.style.setProperty(`border-${side}-width`, '0px', 'important');
+                        el.style.setProperty(`border-${side}-style`, 'none', 'important');
+                    }
+                });
+            });
+            return function restoreStyleAfterExport() {
+                touched.forEach(([el, prev]) => {
+                    if (prev === null) el.removeAttribute('style'); else el.setAttribute('style', prev);
+                });
+            };
+        }
+
+        // Save the Bottom Summary Table as PNG using dom-to-image-more
+        // (switched from html2canvas because it corrupts Thai combining vowels/tone marks —
+        //  dom-to-image-more renders through the browser's native text engine instead)
+        function downloadTableAsPNG() {
+            const tableArea = document.getElementById('tableCaptureArea');
+            const isDark = document.documentElement.classList.contains('dark');
+
+            // Clear any lingering text selection so it can't show up as a highlight box in the capture
+            if (window.getSelection) window.getSelection().removeAllRanges();
+
+            // Temporarily lift max-height/scroll constraint so the capture includes ALL rows,
+            // and flatten sticky thead/tfoot so they don't float mid-image once unscrolled.
+            const originalMaxHeight = tableArea.style.maxHeight;
+            const originalOverflow = tableArea.style.overflowY;
+            tableArea.style.maxHeight = 'none';
+            tableArea.style.overflowY = 'visible';
+            tableArea.classList.add('exporting');
+
+            triggerToast("กำลังบันทึกภาพตารางสถิติ กรุณารอสักครู่...", "success");
+
+            // Wait for web fonts to finish loading AND for the layout to settle after
+            // removing the scroll constraint, otherwise captured text can look corrupted.
+            const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+
+            ready.then(() => new Promise(resolve => setTimeout(resolve, 150))).then(() => {
+                const restoreStyles = freezeStyleForExport(tableArea);
+                return domtoimage.toPng(tableArea, {
+                    bgcolor: isDark ? '#020617' : '#ffffff',
+                    width: tableArea.scrollWidth * 2,
+                    height: tableArea.scrollHeight * 2,
+                    style: {
+                        transform: 'scale(2)',
+                        transformOrigin: 'top left',
+                        width: tableArea.scrollWidth + 'px',
+                        height: tableArea.scrollHeight + 'px'
+                    },
+                    filter: (node) => !(node.classList && node.classList.contains('delete-row-btn-class'))
+                }).finally(restoreStyles);
+            }).then(dataUrl => {
+                tableArea.style.maxHeight = originalMaxHeight;
+                tableArea.style.overflowY = originalOverflow;
+                tableArea.classList.remove('exporting');
+
+                const link = document.createElement('a');
+                link.download = `ตารางสถิติ_เดินวิ่งปั่น_วังน้ำเขียว_จำลอง.png`;
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                triggerToast("บันทึกไฟล์ภาพตารางสถิติจำลองสำเร็จ!");
+            }).catch(err => {
+                tableArea.style.maxHeight = originalMaxHeight;
+                tableArea.style.overflowY = originalOverflow;
+                tableArea.classList.remove('exporting');
+                triggerToast("เกิดปัญหาในการบันทึกภาพตาราง กรุณาลองใหม่อีกครั้ง", "error");
+            });
+        }
+
+        // Build table row HTML
+        function renderTable() {
+            const processed = filterAndSortData();
+            const tableBody = document.getElementById('dataTableBody');
+            document.getElementById('tableCounter').innerText = processed.length;
+
+            tableBody.innerHTML = '';
+
+            if (processed.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-12 text-center text-slate-400 dark:text-slate-500 font-extrabold">
+                            <i class="fa-regular fa-folder-open text-4xl mb-3 block text-slate-300 dark:text-slate-600"></i>
+                            ไม่พบหน่วยงานหรือสถิติตามตัวคัดกรองปัจจุบัน
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            processed.forEach(item => {
+                let badge = '';
+                let highlightClass = '';
+
+                if (item.isGeneralPublic) {
+                    badge = `<span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 rounded-lg text-[10px] font-black"><i class="fa-solid fa-users mr-1"></i>ทั่วไป</span>`;
+                } else if (item.percentage >= 100) {
+                    badge = `<span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 rounded-lg text-[10px] font-black"><i class="fa-solid fa-circle-check mr-1"></i>บรรลุเป้า</span>`;
+                    highlightClass = 'bg-emerald-50/40 dark:bg-emerald-950/10';
+                } else if (item.actual > 0) {
+                    badge = `<span class="px-2.5 py-1 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-400 rounded-lg text-[10px] font-black"><i class="fa-solid fa-spinner fa-spin mr-1"></i>คืบหน้า</span>`;
+                } else {
+                    badge = `<span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 rounded-lg text-[10px] font-bold">รอเริ่ม</span>`;
+                }
+
+                const targetText = item.isGeneralPublic ? '-' : item.target;
+                const percentageText = item.isGeneralPublic ? 'N/A' : `${item.percentage.toFixed(2)}%`;
+
+                const row = document.createElement('tr');
+                row.className = `hover:bg-blue-50/50 dark:hover:bg-slate-800/60 transition duration-150 ${highlightClass}`;
+                row.innerHTML = `
+                    <td class="py-2.5 px-3 text-center text-xs font-black text-slate-400">${item.id}</td>
+                    <td class="py-1 px-2">
+                        <textarea rows="1" oninput="autoResizeTextarea(this)" onchange="handleCellEdit(${item.id}, 'name', this.value)" class="w-full resize-none overflow-hidden leading-tight bg-transparent border border-transparent hover:border-slate-300 dark:hover:border-slate-600 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 py-1.5 px-2 font-bold text-slate-800 dark:text-slate-100 text-[13px] rounded-lg transition">${item.name}</textarea>
+                    </td>
+                    <td class="py-1 px-2 bg-amber-500/5 dark:bg-amber-400/5">
+                        <input type="number" value="${item.isGeneralPublic ? 0 : item.target}" ${item.isGeneralPublic ? 'disabled' : ''} onchange="handleCellEdit(${item.id}, 'target', this.value)" class="w-full text-right bg-transparent border border-transparent hover:border-slate-300 dark:hover:border-slate-600 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 py-1.5 px-2 font-bold text-slate-600 dark:text-slate-300 text-[13px] rounded-lg disabled:opacity-40 transition" />
+                    </td>
+                    <td class="py-1 px-2 bg-blue-500/5 dark:bg-blue-400/5">
+                        <input type="number" value="${item.actual}" onchange="handleCellEdit(${item.id}, 'actual', this.value)" class="w-full text-right bg-transparent border border-transparent hover:border-slate-300 dark:hover:border-slate-600 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 py-1.5 px-2 font-black text-slate-900 dark:text-white text-[14px] rounded-lg transition" />
+                    </td>
+                    <td class="py-2.5 px-3 text-right font-black tracking-wide text-[14px] ${item.percentage >= 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}">${percentageText}</td>
+                    <td class="py-2.5 px-3 text-center delete-row-btn-class">
+                        <div class="flex items-center justify-center gap-1">
+                            ${badge}
+                            <button onclick="deleteTableRow(${item.id})" class="p-1.5 ml-1 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:hover:bg-red-900/40 text-red-400 hover:text-red-600 rounded-lg transition" title="ลบหน่วยงานนี้"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            // Auto-size each name textarea to its content right after insertion,
+            // so short names stay compact (1 line) and only long ones expand.
+            tableBody.querySelectorAll('textarea').forEach(autoResizeTextarea);
+        }
+
+        // Grows/shrinks a textarea's height to exactly fit its content (no wasted space, no clipping)
+        function autoResizeTextarea(el) {
+            el.style.height = 'auto';
+            el.style.height = `${el.scrollHeight}px`;
+        }
+
+        // ============================================================
+        // OFFICIAL REPORT VIEW LOGIC (replicates the reference image)
+        // ============================================================
+        let currentViewMode = 'dashboard'; // 'dashboard' or 'report'
+        let reportChartInstance = null;
+
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            const dashboardEl = document.getElementById('dashboardView');
+            const reportEl = document.getElementById('officialReportView');
+            const btnDash = document.getElementById('viewModeDashboardBtn');
+            const btnReport = document.getElementById('viewModeReportBtn');
+
+            const activeCls = "px-3 py-2 text-xs font-bold rounded-lg bg-white text-emerald-700 shadow-sm transition flex items-center gap-1.5";
+            const inactiveCls = "px-3 py-2 text-xs font-bold rounded-lg text-white/80 hover:text-white transition flex items-center gap-1.5";
+
+            if (mode === 'report') {
+                dashboardEl.classList.add('hidden');
+                reportEl.classList.remove('hidden');
+                btnDash.className = inactiveCls;
+                btnReport.className = activeCls;
+                renderOfficialReport();
+            } else {
+                dashboardEl.classList.remove('hidden');
+                reportEl.classList.add('hidden');
+                btnDash.className = activeCls;
+                btnReport.className = inactiveCls;
+            }
+        }
+
+        // Builds every panel of the Official Report view from the live `dataset`
+        function renderOfficialReport() {
+            if (!document.getElementById('officialReportView')) return;
+
+            const areaName = (document.getElementById('reportAreaNameInput').value || '').trim() || 'อำเภอวังน้ำเขียว';
+            const subAreaLabel = (document.getElementById('reportSubAreaLabelInput').value || '').trim() || 'หน่วยงาน/องค์กร';
+            const reportTitle = (document.getElementById('reportTitleInput').value || '').trim() || originalPNGTitle;
+
+            document.getElementById('reportHeaderTitle').innerText = reportTitle;
+            document.getElementById('reportAreaNameDisplay').innerText = areaName;
+            // Build each header as one flat text node (no nested <span> around the label) so
+            // there is never a separate inline element boundary for a browser/export tool to
+            // draw a stray rectangle around.
+            document.getElementById('reportHeaderCol2').textContent = `ลำดับ${subAreaLabel}ที่มีผู้สมัครสูงสุด`;
+            document.getElementById('reportHeaderCol3').textContent = `ลำดับ${subAreaLabel}ที่มีร้อยละผู้สมัครสูงสุด`;
+            const subAreaTh = document.getElementById('reportSubAreaLabelDisplay2');
+            if (subAreaTh) subAreaTh.textContent = subAreaLabel;
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+            const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('reportDateTimeDisplay').innerText = `ข้อมูล ณ วันที่ ${dateStr} เวลา ${timeStr} น.`;
+
+            // Totals (mirrors recomputeAllSystemKPIs logic)
+            let totalTarget = 0, totalActual = 0;
+            dataset.forEach(item => {
+                if (!item.isGeneralPublic) totalTarget += item.target;
+                totalActual += item.actual;
+            });
+            const overallPct = totalTarget > 0 ? (totalActual / totalTarget) * 100 : 0;
+
+            document.getElementById('reportStatActual').innerText = totalActual.toLocaleString('th-TH');
+            document.getElementById('reportStatPercent').innerText = overallPct.toFixed(2);
+            document.getElementById('reportFooterTarget').innerText = totalTarget.toLocaleString('th-TH');
+            document.getElementById('reportFooterActual').innerText = totalActual.toLocaleString('th-TH');
+            document.getElementById('reportFooterPercent').innerText = `${overallPct.toFixed(2)}%`;
+
+            // Top 10 list (by actual, descending) — left column
+            const top10 = [...dataset].sort((a, b) => b.actual - a.actual).slice(0, 10);
+            const top10Body = document.getElementById('reportTop10Body');
+            top10Body.innerHTML = top10.map((item, idx) => `
+                <tr class="${idx % 2 === 1 ? 'bg-slate-50' : ''}">
+                    <td class="py-1 px-2 text-center font-bold text-slate-400">${idx + 1}</td>
+                    <td class="py-1 px-2 text-slate-700 break-words" title="${item.name}">${item.name}</td>
+                    <td class="py-1 px-2 text-right font-black text-blue-600">${item.actual.toLocaleString('th-TH')}</td>
+                </tr>
+            `).join('');
+
+            // Main table (by actual, descending) — middle column
+            const mainSorted = [...dataset].sort((a, b) => b.actual - a.actual);
+            const mainBody = document.getElementById('reportMainTableBody');
+            mainBody.innerHTML = mainSorted.map(item => {
+                const pctText = item.isGeneralPublic ? 'N/A' : `${item.percentage.toFixed(2)}%`;
+                const pctClass = item.percentage >= 100 ? 'text-emerald-600' : 'text-slate-600';
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-1.5 px-2 font-semibold text-slate-700 break-words" title="${item.name}">${item.name}</td>
+                        <td class="py-1.5 px-2 text-right text-slate-500">${item.isGeneralPublic ? '-' : item.target.toLocaleString('th-TH')}</td>
+                        <td class="py-1.5 px-2 text-right font-bold text-blue-600">${item.actual.toLocaleString('th-TH')}</td>
+                        <td class="py-1.5 px-2 text-right font-black ${pctClass}">${pctText}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Percentage ranking chart (by percentage, descending) — right column
+            renderReportChart();
+        }
+
+        // Draws the horizontal bar chart of % achievement, ranked highest to lowest, medals on the right margin
+        // Splits a long label into multiple lines (word-wrapped) so Chart.js renders it as
+        // a multi-line y-axis tick instead of one long line that gets overdrawn by a long bar.
+        function wrapChartLabel(text, maxCharsPerLine) {
+            const words = String(text).split(' ');
+            const lines = [];
+            let current = '';
+            words.forEach(word => {
+                const candidate = current ? `${current} ${word}` : word;
+                if (candidate.length > maxCharsPerLine && current) {
+                    lines.push(current);
+                    current = word;
+                } else {
+                    current = candidate;
+                }
+            });
+            if (current) lines.push(current);
+            return lines.length > 1 ? lines : text;
+        }
+
+        function renderReportChart() {
+            const canvas = document.getElementById('reportChart');
+            if (!canvas) return;
+
+            const ranked = dataset
+                .filter(item => !item.isGeneralPublic)
+                .slice()
+                .sort((a, b) => b.percentage - a.percentage);
+
+            const labels = ranked.map(item => wrapChartLabel(item.name, 26));
+            const maxLines = labels.reduce((max, l) => Math.max(max, Array.isArray(l) ? l.length : 1), 1);
+            const values = ranked.map(item => item.percentage);
+            const maxVal = values.length ? Math.max(...values) : 100;
+
+            // Reference image uses one uniform light-blue bar color throughout (no per-rank coloring)
+            const barColor = '#9DC3E6';
+            const barBorderColor = '#7DA9D6';
+
+            canvas.parentNode.style.height = `${Math.max(ranked.length * (18 + maxLines * 12), 480)}px`;
+
+            if (reportChartInstance) reportChartInstance.destroy();
+
+            reportChartInstance = new Chart(canvas.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'ร้อยละผลงานจากเป้าหมาย',
+                        data: values,
+                        backgroundColor: barColor,
+                        borderColor: barBorderColor,
+                        borderWidth: 1,
+                        borderRadius: 2,
+                        barThickness: 18,
+                        maxBarThickness: 22,
+                        categoryPercentage: 0.85,
+                        barPercentage: 0.85
+                    }]
+                },
+                plugins: [ChartDataLabels],
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    // Animation off: bar pixel positions are needed immediately (synchronously)
+                    // to line up the rank medal badges, and it also guarantees the PNG export
+                    // never captures a mid-animation frame.
+                    animation: false,
+                    layout: { padding: { right: 50, left: 4, top: 6, bottom: 4 } },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `${ctx.parsed.x.toFixed(2)}%`
+                            }
+                        },
+                        datalabels: {
+                            display: true,
+                            color: '#1e293b',
+                            anchor: 'end',
+                            align: 'end',
+                            offset: 4,
+                            font: { size: 9, weight: '700' },
+                            formatter: (value) => value.toFixed(2)
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: true,
+                            position: 'bottom',
+                            min: 0,
+                            suggestedMax: maxVal * 1.15,
+                            grid: { color: '#e2e8f0', drawTicks: false },
+                            border: { display: false },
+                            ticks: {
+                                color: '#64748b',
+                                font: { size: 9 },
+                                callback: (val) => Number(val).toFixed(2)
+                            }
+                        },
+                        y: {
+                            grid: { display: false },
+                            border: { display: false },
+                            afterFit: (scale) => { scale.width = 230; },
+                            ticks: { color: '#1e293b', font: { size: 9.5, weight: '500' }, autoSkip: false, crossAlign: 'far' }
+                        }
+                    }
+                }
+            });
+
+            positionReportMedals(reportChartInstance, ranked.length);
+        }
+
+        // Places a rank-medal badge (top 5 only) next to the exact row of the bar it ranks,
+        // reading the bar's real pixel position from Chart.js instead of using a fixed decorative
+        // stack. Badges are re-created on every render so they always match the current data.
+        function positionReportMedals(chart, rowCount) {
+            const layer = document.getElementById('reportMedalLayer');
+            if (!layer || !chart) return;
+            layer.innerHTML = '';
+
+            const meta = chart.getDatasetMeta(0);
+            const badgeCount = Math.min(5, rowCount, meta.data.length);
+            const canvas = chart.canvas;
+            const canvasTop = canvas.offsetTop;   // offset of <canvas> within the relative container
+            const canvasLeft = canvas.offsetLeft;
+            const badgeSize = 22;
+            // Fixed x column inside the chart's reserved right padding (layout.padding.right:50)
+            // so a badge never collides with a shorter bar's own datalabel — only its vertical
+            // position (tied to the real bar row) changes per rank.
+            const badgeX = canvasLeft + chart.chartArea.right + 12;
+
+            for (let i = 0; i < badgeCount; i++) {
+                const barEl = meta.data[i];
+                if (!barEl) continue;
+                const badge = document.createElement('div');
+                badge.className = `report-medal report-medal-${i + 1}`;
+                badge.style.position = 'absolute';
+                badge.style.left = `${badgeX}px`;
+                badge.style.top = `${canvasTop + barEl.y - badgeSize / 2}px`;
+                badge.textContent = String(i + 1);
+                layer.appendChild(badge);
+            }
+        }
+
+        // Export the whole Official Report panel as a single PNG using dom-to-image-more
+        // (see note above downloadTableAsPNG — avoids html2canvas's Thai glyph corruption)
+        function downloadReportAsPNG() {
+            const el = document.getElementById('reportCaptureArea');
+            if (window.getSelection) window.getSelection().removeAllRanges();
+            triggerToast("กำลังบันทึกภาพรายงาน กรุณารอสักครู่...", "success");
+
+            const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+
+            ready.then(() => new Promise(resolve => setTimeout(resolve, 150))).then(() => {
+                const restoreStyles = freezeStyleForExport(el);
+                return domtoimage.toPng(el, {
+                    bgcolor: '#ffffff',
+                    width: el.scrollWidth * 2,
+                    height: el.scrollHeight * 2,
+                    style: {
+                        transform: 'scale(2)',
+                        transformOrigin: 'top left',
+                        width: el.scrollWidth + 'px',
+                        height: el.scrollHeight + 'px'
+                    }
+                }).finally(restoreStyles);
+            }).then(dataUrl => {
+                const link = document.createElement('a');
+                link.download = `รายงานทางการ_เดินวิ่งปั่น_วังน้ำเขียว.png`;
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                triggerToast("บันทึกรายงานเป็นรูปภาพสำเร็จแล้ว!");
+            }).catch(() => {
+                triggerToast("เกิดปัญหาในการบันทึกภาพรายงาน กรุณาลองใหม่อีกครั้ง", "error");
+            });
+        }
+
+        // Window Bindings and initialization on load
+        window.addEventListener('resize', () => {
+            if (chartInstance) updateChart();
+            if (reportChartInstance) positionReportMedals(reportChartInstance, reportChartInstance.getDatasetMeta(0).data.length);
+        });
+
+        window.onload = function() {
+            setThemeTemplate(activeTheme);
+            setBarRadius(activeRadius);
+            toggleGridlines(showGrid);
+            handleFontChange(activeFont);
+            refreshDecorUI();
+            recomputeAllSystemKPIs();
+        };
+    </script>
+    <script>
+        // ลงทะเบียน Service Worker เพื่อให้ใช้งานแบบออฟไลน์ได้หลังโหลดครั้งแรกสำเร็จ
+        // ทำงานได้เฉพาะตอนเปิดผ่าน http:// หรือ https:// เท่านั้น (ไม่ทำงานถ้าเปิดไฟล์ตรงๆ แบบ file://)
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "จัดทำกราฟแสงนำใจ วังน้ำเขียว",
+  "short_name": "แสงนำใจ วังน้ำเขียว",
+  "description": "โปรแกรมจัดทำกราฟและรายงานผลการขับเคลื่อนกิจกรรม เดิน วิ่ง ปั่น ป้องกันอัมพาต อำเภอวังน้ำเขียว",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#b91c1c",
+  "lang": "th",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
